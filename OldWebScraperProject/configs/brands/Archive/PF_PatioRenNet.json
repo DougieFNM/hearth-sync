@@ -1,0 +1,18 @@
+{
+  "name": "Patio Renaissance",
+  "slug_name": "patio_ren",
+  "manufacturer": "Patio Renaissance",
+  "brand_sku":"PATIO_REN",
+  "sku_parse": "%brand_id%-%sku%",
+  "baseUrls": {
+    "PF_Table_Eureka_Wicker,Cushion": "https://www.patiorenaissance.net/mason"
+  },
+  "productList": {
+    "wrapper": ".sqs-layout .col.sqs-col-3.span-3 .sqs-block-content figure",
+    "fields": {
+      "name": "figcaption .image-caption p:nth-child(1) strong",
+      "short_description": "figcaption .image-caption p:nth-child(2)",
+      "thumb": ["src", "img"]
+    }
+  }
+}

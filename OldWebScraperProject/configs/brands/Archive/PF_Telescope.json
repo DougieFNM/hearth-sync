@@ -1,0 +1,53 @@
+{
+  "name": "Telescope",
+  "slug_name": "telescope",
+  "manufacturer": "Telescope",
+  "brand_sku":"TELE",
+  "sku_parse": "%brand_id%-%sku%",
+  "baseUrls": {
+    "PF_Seating_Leeward MGP_Cushion, Marine Grade Polymer": "https://www.telescopecasual.com/collection/861/",
+    "PF_Seating_Leeward MGP_Sling, Marine Grade Polymer": "https://www.telescopecasual.com/collection/941/",
+    "PF_Seating_St. Catherine MGP_Cushion,Marine Grade Polymer,Tubular Aluminum": "https://www.telescopecasual.com/collection/8T/",
+    "PF_Seating_St. Catherine MGP_Sling,Marine Grade Polymer,Tubular Aluminum": "https://www.telescopecasual.com/collection/9T/",
+    "PF_Seating_Larssen_Cushion,Tubular Aluminum": "https://www.telescopecasual.com/collection/LC/",
+    "PF_Seating_Wexler_Cushion,Marine Grade Polymer": "https://www.telescopecasual.com/collection/WXL/",
+    "PF_Seating_Wexler_Sling,Marine Grade Polymer": "https://www.telescopecasual.com/collection/WXS/",
+    "PF_Seating_Welles_Cushion,Marine Grade Polymer,Tubular Aluminum": "https://www.telescopecasual.com/collection/WEL/",
+    "PF_Seating_Belle Isle_Cushion,Tubular Aluminum,Marine Grade Polymer": "https://www.telescopecasual.com/collection/BIC/",
+    "PF_Seating_Belle Isle_Sling,Tubular Aluminum,Marine Grade Polymer": "https://www.telescopecasual.com/collection/LC/",
+    "PF_Seating_Porch Swing_Cushion,Tubular Aluminum,Marine Grade Polymer_Swing": "https://www.telescopecasual.com/collection/PSW/",
+    "PF_Accessory,Furniture Cover_Furniture Covers_Weather Max Breathable Fabric": "https://www.telescopecasual.com/collection/FC/",
+    "PF_Table_Nola MGP Aluminum_Tubular Aluminum,Marine Grade Polymer": "https://www.telescopecasual.com/collection/NL/",
+    "PF_Seating_Avant MGP Aluminum_Tubular Aluminum,Cast Aluminum,Marine Grade Polymer": "https://www.telescopecasual.com/collection/881/",
+    "PF_Seating_Bazza Bench_Tubular Aluminum,Cast Aluminum,Marine Grade Polymer": "https://www.telescopecasual.com/collection/881/",
+    "PF_Seating_Bazza Sling_Sling,Tubular Aluminum,Marine Grade Polymer": "https://www.telescopecasual.com/collection/9Z/",
+    "PF_Table_Plymouth Bay_Tubular Aluminum,Cast Aluminum_Picnic Table": "https://www.telescopecasual.com/collection/PBB/",
+    "PF_Seating_Newport_Marine Grade Polymer": "https://www.telescopecasual.com/collection/NWP/",
+    "PF_Seating_Adirondack MGP Sling_Marine Grade Polymer,Sling": "https://www.telescopecasual.com/collection/9A/",
+    "PF_Seating_Kendall Sling_Tubular Aluminum,Sling": "https://www.telescopecasual.com/collection/9K/",
+    "PF_Seating_Dune MGP Sling_Tubular Aluminum,Sling": "https://www.telescopecasual.com/collection/9N7/",
+    "PF_Seating_Tribeca Sling_Tubular Aluminum,Sling": "https://www.telescopecasual.com/collection/TRS/",
+    "PF_Seating_Aruba Sling_Tubular Aluminum,Sling": "https://www.telescopecasual.com/collection/A2/",
+    "PF_Seating_Gardenella Sling_Tubular Aluminum,Sling": "https://www.telescopecasual.com/collection/76/",
+    "PF_Seating_Helios Contract Sling_Tubular Aluminum,Sling": "https://www.telescopecasual.com/collection/HCS/",
+    "PF_Seating_Reliance Contract Strap_Tubular Aluminum,Strap,Pad": "https://www.telescopecasual.com/collection/85/",
+    "PF_Seating_World Famous Director Chair_Wood,Sling_Director Chair": "https://www.telescopecasual.com/collection/WF/",
+    "PF_Accessory_Director Chair Accessories_Fabric_Director Chair": "https://www.telescopecasual.com/collection/DCA/",
+    "PF_Seating_Belle Isle Sling_Tubular Aluminum,Marine Grade Polymer, Sling": "https://www.telescopecasual.com/collection/BIS/",
+    "PF_Seating_Rustic Polymer_Tubular Aluminum,Marine Grade Polymer": "https://www.telescopecasual.com/collection/RPT/"
+  },
+  "productList": {
+    "wrapper": ".website_tiles .row .col-md-3 .card",
+    "fields": {
+      "name": "a.highlight_hover_img center span.caption",
+      "productUrl": ["href", "a.highlight_hover_img"],
+      "thumb": ["src", "a.highlight_hover_img img"]
+    }
+  },
+  "productPage": {
+    "wrapper": ".siteWrapper",
+    "fields": {
+      "short_description": "#tab_product_specifications"
+    }
+  }
+}

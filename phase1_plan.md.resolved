@@ -1,0 +1,183 @@
+# Phase 1: Master Product Catalog Engine
+
+**Priority:** CRITICAL — Foundation for all subsequent phases  
+**Stack:** Next.js 14 App Router · Prisma · PostgreSQL (Supabase) · TypeScript
+
+> **Current State:** The project already has the Prisma schema, admin UI scaffolding (manufacturers, products, categories, scraper pages), and a scraper engine skeleton in `src/scraper/`. Phase 1 Plans build on this foundation.
+
+---
+
+## Plan 1-A: Database & Admin Foundation
+*Target: Finalize the data model and build full CRUD admin UI*
+
+### Objective
+Harden the core database schema and give admins a fully functional UI to manually create and manage manufacturers, brands, categories, and products — the foundation every other feature depends on.
+
+### What's Already Done
+- `schema.prisma` defines: `Manufacturer`, `Brand`, `Product`, `ProductImage`, `ProductDocument`, `ProductSpec`, `ProductCategory`, `ManufacturerIntegration`
+- Admin pages exist at `/admin` for manufacturers, products, categories, and scraper
+- API routes exist for `/api/manufacturers`, `/api/products`
+
+### Remaining Work
+
+#### [MODIFY] Admin — Manufacturers Page
+- Full CRUD: create, edit, delete manufacturers and child brands
+- Integration status badge (Wishlist / In Progress / Active / Paused / Failed)
+- Link to the `ManufacturerIntegration` tracker record inline
+
+#### [MODIFY] Admin — Products Page
+- Filterable/sortable data table: brand, fuel type, status, category
+- Product detail drawer or dedicated edit page
+- Image gallery management (add/reorder/set-primary via `ProductImage`)
+- Spec editor (key-value pairs via `ProductSpec`)
+- Document attachment upload (spec sheets, manuals via `ProductDocument`)
+
+#### [MODIFY] Admin — Categories Page
+- Hierarchical category tree UI (parent → child)
+- Drag-to-reorder sort order
+
+#### [NEW] Admin — Manufacturer Integration Tracker Page `/admin/manufacturers/[id]/integration`
+- Per-manufacturer integration record: method, status, data source URLs, TOS reviewed toggle, assigned engineer, dev notes, last sync timestamp
+- Feeds from `ManufacturerIntegration` model
+
+### Verification
+1. Run `npm run dev` and navigate to `/admin/manufacturers` — verify all CRUD operations work
+2. Create a test product with images, specs, and documents; confirm DB records via Prisma Studio (`npx prisma studio`)
+3. Assign a category to a product; confirm `ProductCategory` join table records
+
+---
+
+## Plan 1-B: Scraper Engine & Job Queue
+*Target: Build the automated data ingestion pipeline per manufacturer*
+
+### Objective
+Make the scraper engine fully operational: configure per-brand CSS selectors, run scrape jobs, store results, and surface job status in the admin UI.
+
+### What's Already Done
+- `src/scraper/ScraperEngine.ts` — core scraping logic skeleton
+- `src/scraper/BrandScraper.ts` — brand-specific scraper class
+- `src/scraper/ImagePipeline.ts` — image download/processing skeleton
+- `src/scraper/helpers.ts`, `queue.ts`, `types.ts`
+- `ScraperConfig` and `ScraperJob` Prisma models
+- Admin scraper page at `/admin/scraper`
+
+### Remaining Work
+
+#### [MODIFY] `src/scraper/ScraperEngine.ts`
+- Complete product extraction: name, model number, images, specs, documents, BTU, fuel type, venting type
+- Change detection: compare scraped data to DB records; only write on actual diff
+- Upsert logic: `prisma.product.upsert` on `(brandId, slug)` unique constraint
+- Status field update: mark products not seen in latest scrape as `DISCONTINUED`
+
+#### [MODIFY] `src/scraper/ImagePipeline.ts`
+- Download images to Supabase Storage or an S3-compatible bucket
+- Hash deduplication via `fileHash` field on `ProductImage`
+- Set `isPrimary = true` for first image if none is designated
+
+#### [MODIFY] `src/scraper/queue.ts`
+- Implement a proper job queue (Bull/BullMQ with Redis, or simple DB-poll loop)
+- Configurable frequency per `ScraperConfig.syncFrequency`
+- Lock mechanism to prevent duplicate concurrent jobs for same brand
+
+#### [NEW] API route `/api/scraper/run` `POST`
+- Accept `{ scraperConfigId }` payload
+- Enqueue a new `ScraperJob`, return job ID
+- Used by admin UI "Run Now" button
+
+#### [MODIFY] Admin — Scraper Page `/admin/scraper`
+- Per-brand config editor: base URL, CSS selectors, sync frequency, active toggle
+- "Run Now" button calling `/api/scraper/run`
+- Live job status table (polling) with: started, products found/added/updated/removed, errors
+
+### Integration Methods Supported (Priority Order)
+| Method | Implementation |
+|--------|---------------|
+| **A — Direct API** | Custom per-manufacturer API client, results normalized to schema |
+| **B — Web Scrape** | `ScraperEngine` with Playwright for JS-rendered pages |
+| **C — Distributor Feed** | CSV/EDI import handler (see Plan 1-C) |
+| **D — Manual** | Admin UI CRUD (Plan 1-A) |
+
+### Verification
+1. Create a `ScraperConfig` for a test brand in admin
+2. Trigger "Run Now" → observe `ScraperJob` record created with `RUNNING` status
+3. After completion, verify products and images were upserted in DB
+4. Run scrape a second time — verify no duplicate products are created (change detection)
+5. Manually discontinue a test product in the source; re-run scrape; verify product status → `DISCONTINUED`
+
+---
+
+## Plan 1-C: Bulk Import & Manual Ingestion
+*Target: CSV/spreadsheet import for manufacturers without APIs or scrapable sites*
+
+### Objective
+Allow admins to bulk-import products via CSV with full field mapping — covering manufacturers where automated scraping isn't feasible (Method D in the roadmap).
+
+### What's Already Done
+- A bulk import page exists at `/admin/products/import` (from previous conversation)
+- API route `/api/products/import` handles CSV parsing and product upsert with images
+
+### Remaining Work
+
+#### [MODIFY] `/admin/products/import` — Import UI
+- Column mapping step: let admin map CSV columns to `Product` schema fields
+- Preview table showing first 5 rows before commit
+- Per-row validation errors displayed inline
+- Progress indicator for large imports (show rows processed / total)
+- Download sample CSV template with all supported columns
+
+#### [MODIFY] `/api/products/import` — Import API
+- Validate required fields: `brand`, `name`
+- Support all `Product` fields: model number, fuel type, venting type, BTU, dimensions, price, description, status
+- Support image columns: `image_url_1` through `image_url_5`, first being primary
+- Support spec columns: `spec_[name]` → `ProductSpec` rows
+- Support document columns: `spec_sheet_url`, `manual_url`
+- Return detailed per-row success/error report
+
+#### [NEW] Admin — Export Products CSV `/admin/products/export`
+- Export current product set for a brand as CSV (for offline editing and re-import)
+
+### Verification
+1. Download the sample CSV template from `/admin/products/import`
+2. Fill in 10 test rows including images and specs
+3. Upload CSV → verify preview table shows correct parsed data
+4. Confirm import → navigate to `/admin/products` and verify all 10 products appear with images and specs
+5. Re-import the same CSV → verify products are updated (upserted), not duplicated
+
+---
+
+## Plan 1-D: Audit Logging & Sync Monitoring
+*Target: Full audit trail and operational visibility*
+
+### Objective
+Every data change in the catalog is logged. Admins can see what changed, when, and why — and get alerted when scraper jobs fail. This is the "trust layer" that dealers will later rely on in their activity feed.
+
+### What's Already Done
+- `AuditLog` Prisma model with `before`/`after` JSON and `AuditAction` enum
+- API route `/api/audit` exists
+- Admin audit page at `/admin/audit`
+
+### Remaining Work
+
+#### [MODIFY] `src/scraper/ScraperEngine.ts`
+- Write an `AuditLog` record on every `CREATED`, `UPDATED`, `DISCONTINUED`, `REACTIVATED` event
+- Store `before` (previous DB state) and `after` (new scraped state) as JSON snapshots
+
+#### [MODIFY] Admin — Audit Log Page `/admin/audit`
+- Filterable table: by entity type, action, date range, brand
+- Expandable row: show JSON diff of `before` → `after`
+- Export to CSV for reporting
+
+#### [NEW] Scraper Health Dashboard `/admin/scraper/health`
+- At-a-glance table: every `ScraperConfig` with last sync timestamp, last job status, consecutive failure count
+- Color-coded health indicator (green/yellow/red)
+- Internal alerting: send admin email when a scraper fails 3× consecutively (via SendGrid or SES)
+
+#### [NEW] API route `/api/scraper/jobs` `GET`
+- Returns paginated list of `ScraperJob` records with filters by status, brand, date range
+- Used by health dashboard and admin scraper page
+
+### Verification
+1. Run a scraper job that adds new products; check `/admin/audit` for `CREATED` entries with correct `before`/`after`
+2. Modify a product via admin UI; verify an `UPDATED` audit entry is written
+3. Simulate a scraper failure (invalid URL in config); verify health dashboard shows red status
+4. Trigger 3 consecutive failures on a test config; verify admin alert email is sent

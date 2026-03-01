@@ -1,0 +1,28 @@
+{
+  "name": "Grand Canyon Gas Logs",
+  "slug_name": "grand-canyon",
+  "manufacturer": "Grand Canyon Gas Logs",
+  "brand_sku":"GCGL",
+  "sku_parse": "%brand_id%-%name_lowercase_underscored%",
+  "baseUrls": {
+    "GLOG_Vent-Free Log Set": "https://www.grandcanyongaslogs.com/vent-less-gas-logs/",
+    "GLOG_Vented Log Set": "https://www.grandcanyongaslogs.com/vented-gas-logs/",
+    "FP_Fire Pit_Gas": "https://www.grandcanyongaslogs.com/outdoor/"
+  },
+  "productList": {
+    "wrapper": ".row_col_wrap_12.col.span_12.dark.left",
+    "fields": {
+      "name": ".padding-5-percent .vc_column-inner .wpb_wrapper h2",
+      "productUrl": ["href", "a.nectar-button.large"]
+    }
+  },
+  "productPage": {
+    "wrapper": "div#ajax-content-wrap",
+    "fields": {
+      "short_description": ".vc_col-sm-4 .vc_column-inner .wpb_wrapper .wpb_text_column.wpb_content_element .wpb_wrapper",
+      "images": ["src", "img.img-with-animation.skip-lazy"]
+    }
+  }
+
+
+}

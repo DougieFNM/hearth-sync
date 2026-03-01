@@ -1,0 +1,30 @@
+{
+  "name": "Outdoor Lifestyles",
+  "slug_name": "outdoor_lifestyles",
+  "manufacturer": "HHT",
+  "brand_sku":"HHT_OL",
+  "sku_parse": "%brand_id%-%name_lowercase_underscored%",
+  "baseUrls": {
+    "FP_Fireplace_Gas_Traditional": "https://www.fireplaces.com/browse/fireplaces/outdoor-fireplaces"
+  },
+  "productList": {
+    "wrapper": "ul.row.products-list li",
+    "fields": {
+      "name": ".product-title",
+      "productUrl": ["href", "a"]
+    }
+  },
+  "productPage": {
+    "wrapper": ".main.product-detail",
+    "fields": {
+      "short_description": ".product-detail-overview .row .col-md-9",
+      "description": ".model-specifications"
+    }
+  },
+  "images": {
+    "wrapper": ".container.carousel-inner",
+    "selector": ".item a img",
+    "location": "src"
+  }
+
+}

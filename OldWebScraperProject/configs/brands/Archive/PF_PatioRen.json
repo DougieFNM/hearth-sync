@@ -1,0 +1,20 @@
+{
+  "name": "Patio Renaissance",
+  "slug_name": "patio_ren",
+  "manufacturer": "Patio Renaissance",
+  "brand_sku":"PATIO_REN",
+  "sku_parse": "%brand_id%-%sku%",
+  "baseUrls": {
+    "PF_Seating_Eureka_Wicker,Cushion": "http://www.patiorenaissance.com/collecttype.php?tid=42",
+    "PF_Seating_Greenville_Wicker,Cushion": "http://www.patiorenaissance.com/collectcates.php?keywords=Greenville&types=title"
+  },
+  "productList": {
+    "wrapper": ".maincon .mainconlist-imgbox",
+    "fields": {
+      "name": "span p:nth-child(2)",
+      "sku": "span p:nth-child(1)",
+      "short_description": "span p:nth-child(3)",
+      "thumb": ["src", "img"]
+    }
+  }
+}

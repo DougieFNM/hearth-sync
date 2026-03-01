@@ -1,0 +1,33 @@
+{
+  "name": "Breezesta",
+  "slug_name": "breezesta",
+  "manufacturer": "Breezesta",
+  "brand_sku":"BREEZ",
+  "sku_parse": "%brand_id%-%sku%",
+  "baseUrls": {
+    "PF_Seating,Table_Adirondack_Recycled HPDE_Adirondack Chair": "https://breezesta.com/adirondack/",
+    "PF_Seating_Atlantis_Recycled HPDE_Adirondack Chair": "https://breezesta.com/atlantis/",
+    "PF_Seating_Avanti_Recycled HPDE": "https://breezesta.com/avanti/",
+    "PF_Seating,Table_Chill_Recycled HPDE": "https://breezesta.com/chill/",
+    "PF_Seating,Table_Coastal_Recycled HPDE": "https://breezesta.com/coastal/",
+    "FP_Fire Pit_Gas_Fire Table": "https://breezesta.com/elementz/",
+    "PF_Seating,Table_Palm Beach_Recycled HPDE,Cushion": "https://breezesta.com/palm-beach/",
+    "PF_Seating,Table_Piedmont_Recycled HPDE": "https://breezesta.com/piedmont/",
+    "PF_Seating_Skyline_Recycled HPDE": "https://breezesta.com/skyline/"
+  },
+  "productList": {
+    "wrapper": ".product-listing-section ul.product-listing li",
+    "fields": {
+      "name": "h4",
+      "productUrl": ["href", "a.image-link"],
+      "thumb": ["src", "img"]
+    }
+  },
+  "productPage": {
+    "wrapper": "#content-area .product.type-product",
+    "fields": {
+      "sku": ".product-data p:nth-child(1)",
+      "short_description": ".product-data p:nth-child(2)"
+    }
+  }
+}

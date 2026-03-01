@@ -1,0 +1,30 @@
+{
+  "name": "Elmira",
+  "slug_name": "Elmira",
+  "manufacturer": "Elmira Stove Works",
+  "brand_sku":"ELMIRA",
+  "sku_parse": "%brand_id%-%name_lowercase_underscored%",
+  "baseUrls": {
+    "FP_Stove_Wood_Cookstove,Freestanding,Legs": "https://elmirastoveworks.com/fireview/"
+  },
+  "productList": {
+    "wrapper": "section.elementor-top-section section.elementor-section .elementor-widget-wrap.elementor-element-populated",
+    "fields": {
+      "name": "p.elementor-image-box-description",
+      "productUrl": ["href", "figure.elementor-image-box-img a"],
+      "thumb": ["src", "figure.elementor-image-box-img a img"]
+    }
+  },
+  "productPage": {
+    "wrapper": "main#main",
+    "fields": {
+      "file_html": ".elementor-tab-content[data-tab=\"2\"]",
+      "short_description": ".model-shown div.elementor-widget-container",
+      "text_short_description": ".model-subtitle-price div.elementor-widget-container",
+      "images": ["src", "img.attachment-full.size-full"],
+      "price": ".product-info-content span.model-price"
+    }
+  }
+
+
+}

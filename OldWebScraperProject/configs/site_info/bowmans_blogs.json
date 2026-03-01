@@ -1,0 +1,27 @@
+{
+  "scrapeName": "Bowmans_Blogs_Blogs",
+  "content_mapping": {
+    "container": ".EcwjNF article.blog-post-page-font.j3D9DG",
+    "text": {
+      "Author": "ul.v0bFi9 li span.user-name",
+      "Date": "ul.xUuoH9.MBUSKJ span.post-metadata__date ",
+      "Title": "span.post-title__text span.blog-post-title-font",
+      "Content": ".mhGZq p"
+    }
+  },
+  "urls": [
+    "https://www.bowmansstove.com/post/2017/09/18/chicago-casual-furniture-show",
+    "https://www.bowmansstove.com/post/2017/10/27/new-castelle-furniture",
+    "https://www.bowmansstove.com/post/2017/12/28/new-electric-fireplaces",
+    "https://www.bowmansstove.com/post/2018/03/23/whats-new-spring-2018",
+    "https://www.bowmansstove.com/post/2018/10/15/apollo-award",
+    "https://www.bowmansstove.com/post/2019/04/12/patio-furniture-2019",
+    "https://www.bowmansstove.com/post/2020-showroom",
+    "https://www.bowmansstove.com/post/2022-showroom",
+    "https://www.bowmansstove.com/post/2023-outdoor-patio-showroom"
+  ],
+  "test_urls": [
+    "https://www.bowmansstove.com/post/2019/04/12/patio-furniture-2019",
+    "https://www.bowmansstove.com/post/2023-outdoor-patio-showroom"
+  ]
+}

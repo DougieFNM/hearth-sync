@@ -1,0 +1,28 @@
+{
+  "name": "Green Mountain Grills",
+  "manufacturer": "Green Mountain",
+  "slug_name": "green_mountain",
+  "brand_sku": "GMG",
+  "sku_parse": "%brand_id%-%name_lowercase_underscored",
+  "brand_url": "https://greenmountaingrills.com/",
+  "baseUrls": {
+    "GRILLS_Freestanding_Pellet": "https://greenmountaingrills.com/grills-prime/"
+  },
+  "productList": {
+    "wrapper": ".gmg-product.grill .product.type-product",
+    "fields": {
+      "name": ".caption h3.name",
+      "productUrl": ["href", ".caption h3.name a"],
+      "thumb": ["currentSrc","img.attachment-woocommerce_thumbnail"]
+    }
+  },
+  "productPage": {
+    "wrapper": "main",
+    "fields": {
+      "price": "span.woocommerce-Price-amount.amount bdi",
+      "text_description": "#tab-description, #tab-info-specs",
+      "text_short_description": ".woocommerce-product-details__short-description",
+      "images": ["href", "a.product-single__thumbnail"]
+    }
+  }
+}

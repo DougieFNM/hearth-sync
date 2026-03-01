@@ -1,0 +1,28 @@
+{
+  "name": "Dracme Mantel",
+  "slug_name": "dracme_mantel",
+  "manufacturer": "Dracme Mantel",
+  "brand_sku":"DRAC",
+  "sku_parse": "%brand_id%-%name_lowercase_underscored%",
+  "baseUrls": {
+    "ACCESS_Mantel": "https://www.dracme.com/fireplace-mantels/"
+  },
+  "productList": {
+    "wrapper": ".product-cats .product-cat .top ul li",
+    "fields": {
+      "name": "a",
+      "productUrl": ["href", "a"]
+    }
+  },
+  "productPage": {
+    "wrapper": "main#main",
+    "fields": {
+      "text_short_description": "[data-content=\"features\"]",
+      "short_description": "[data-content=\"specifications\"]",
+      "description": "[data-content=\"downloads\"]",
+      "images": ["attr", ".product-gallery .slides li.slide", "style"]
+    }
+  }
+
+
+}

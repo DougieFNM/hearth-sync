@@ -1,0 +1,32 @@
+{
+  "name": "Amantii",
+  "slug_name": "amantii",
+  "manufacturer": "Amantii Electric Fireplaces",
+  "brand_sku":"AMII",
+  "sku_parse": "%brand_id%-%name_beginning%",
+  "baseUrls": {
+    "gas-fireplaces": "https://amantii.com/product-category/gas/?product_count=36",
+    "electric-fireplaces": "https://amantii.com/product-category/electric/?product_count=132",
+    "wood-stove": "https://amantii.com/product-category/lynwood-wood/"
+  },
+  "productList": {
+    "wrapper": "li.product.type-product",
+    "fields": {
+      "name": ".fusion-product-content .product-details .product-title a",
+      "productUrl": ["href", ".fusion-product-content .product-details .product-title a"],
+      "thumb": ["src", ".featured-image img"]
+    }
+  },
+  "productPage": {
+    "wrapper": "main#main",
+    "fields": {
+      "short_description": "#tab-features",
+      "description": "#tab-specs"
+    }
+  },
+  "images": {
+    "wrapper": ".product.type-product",
+    "selector": "#tab-gallery .ngg-gallery-thumbnail-box a, #tab-gallery .image-wrapper a",
+    "location": "href"
+  }
+}

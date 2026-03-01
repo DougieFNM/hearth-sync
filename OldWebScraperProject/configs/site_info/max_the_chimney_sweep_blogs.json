@@ -1,0 +1,29 @@
+{
+  "scrapeName": "Max_The_Chimney_Blogs",
+  "content_mapping": {
+    "container": "#dm_content",
+    "html": {
+      "Title": ".hasBackgroundOverlay .dmRespCol h3.dmNewParagraph",
+      "Date": ".hasBackgroundOverlay .dmRespCol div.dmNewParagraph",
+      "Blog Content": ".postPageExtRoot .blog-post-row .dmNewParagraph"
+    },
+    "images": {
+      "title_attr": "none",
+      "src_attr": "style",
+      "css": ".hasBackgroundOverlay.dmSectionNoParallax"
+    }
+  },
+  "urls": [
+    "https://www.maxthechimneysweep.com/when-should-you-get-your-wood-stove-repaired",
+    "https://www.maxthechimneysweep.com/why-you-should-hire-professionals-to-help-maintain-your-wood-stove",
+    "https://www.maxthechimneysweep.com/how-to-care-for-your-chimney-between-chimney-cleaning-services",
+    "https://www.maxthechimneysweep.com/4-surprising-services-offered-by-chimney-cleaning-companies",
+    "https://www.maxthechimneysweep.com/questions-to-ask-a-chimney-cleaning-company",
+    "https://www.maxthechimneysweep.com/3-hazards-you-re-avoiding-when-you-hire-a-chimney-sweeper",
+    "https://www.maxthechimneysweep.com/how-can-i-tell-when-my-chimney-needs-maintenace",
+    "https://www.maxthechimneysweep.com/5-tips-for-chimney-home-maintenance"
+  ],
+  "test_urls": [
+    "https://www.maxthechimneysweep.com/why-you-should-hire-professionals-to-help-maintain-your-wood-stove"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "baseUrl": "https://urbanafireplaces.com/",
+  "name": "Invicta",
+  "manufacturer": "Invicta",
+  "slug_name": "invicta",
+  "brand_sku": "INV",
+  "sku_parse": "%brand_id%-%productId%",
+  "baseUrls": {
+    "wood-stoves": "https://www.invicta.fr/en/categorie-produit/wood-burning-stoves/cast-iron-and-steel-wood-burning-stoves-wood-burning-stoves/"
+  },
+  "productList": {
+    "wrapper": "ul.products.oceanwp-row .product-inner.clr",
+    "fields": {
+      "name": "ul.woo-entry-inner .title h3 a",
+      "productUrl": ["href", "ul.woo-entry-inner .title h3 a"],
+      "thumb": ["href", "ul.woo-entry-inner .image-wrap span img"]
+    }
+  },
+  "productPage": {
+    "wrapper": "div#et-main-area",
+    "fields": {
+      "secondary_name": ".catHeader",
+      "productId": ["html", "#ref-prod"],
+      "short_description": ".prodInfo1:nth-child(1) ul.featureList",
+      "description": ".prodInfo1:nth-child(2) ul.featureList",
+      "images": ["src", "div.n2-thumbnail-dot img"]
+    }
+  }
+}

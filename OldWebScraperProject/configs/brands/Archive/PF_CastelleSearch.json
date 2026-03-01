@@ -1,0 +1,32 @@
+{
+  "name": "Castelle",
+  "slug_name": "castellesearch",
+  "manufacturer": "Castelle",
+  "brand_sku":"CASTELLE",
+  "sku_parse": "%brand_id%-%sku%",
+  "baseUrls": {
+    "PF_Seating,Table,Fire Pit_Moderna_Metal,Sling": "https://www.castellefurniture.com/search/Moderna",
+    "PF_Fire Pit_Altra": "https://www.castellefurniture.com/search/Altra",
+    "PF_Table,Fire Pit_Classical_Metal": "https://www.castellefurniture.com/search/Classical?q=/p/2/",
+    "PF_Table,Fire Pit_Nature's Wood_Wood": "https://www.castellefurniture.com/search/Nature?q=/p/2/",
+    "PF_Table_Tulip_Metal": "https://www.castellefurniture.com/search/Tulip?q=/p/2/",
+    "PF_Table_Twig_Wood": "https://www.castellefurniture.com/search/Twig",
+    "PF_Table_Vintage_Metal,Glass": "https://www.castellefurniture.com/search/Vintage"
+  },
+  "productList": {
+    "wrapper": "main.css-1plzol2 .css-12zv7n5 .css-pyf2ad",
+    "fields": {
+      "name": "a h4",
+      "productUrl": ["href", "a"]
+    }
+  },
+  "productPage": {
+    "wrapper": ".css-bkjzct",
+    "fields": {
+      "sku": ".css-1cffbmf p:nth-child(2)",
+      "short_description": ".product-description",
+      "description": "ul.list",
+      "images": ["src", ".css-1igzxjb span img"]
+    }
+  }
+}

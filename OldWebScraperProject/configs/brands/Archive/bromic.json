@@ -1,0 +1,32 @@
+{
+  "name": "Bromic Heating",
+  "slug_name": "bromic",
+  "manufacturer": "Patio Heat and Shade",
+  "brand_sku":"BROMIC",
+  "sku_parse": "%brand_id%-%name_lowercase_underscored%",
+  "baseUrls": {
+    "Heater_Electric": "https://www.bromicheatingusa.com/Outdoor-Heaters/123-0-0-0/list.aspx?hasddr=true&category=electric-heaters",
+    "Heater_Gas": "https://www.bromicheatingusa.com/Outdoor-Heaters/123-0-0-0/list.aspx?category=gas-heaters&mpp=60&hasddr=true"
+  },
+  "productList": {
+    "wrapper": ".serp-grid.ui-sortable .grid-padding .product-info-wrapper",
+    "fields": {
+      "name": ".product-pricing-wrapper",
+      "productUrl": ["href", ".product-desc-brand a.product-pricing-wrapper"]
+    }
+  },
+  "productPage": {
+    "wrapper": ".container.product-details",
+    "fields": {
+      "name": ".JQProductTitle h1",
+      "short_description": "#prodDetailsTab .col-lg-7 .PrDesc",
+      "description": "#prodDetailsTab .col-lg-5 .product-spec-table-grid"
+    }
+  },
+  "images": {
+    "wrapper": ".container.product-details",
+    "selector": ".image-module #ProductImage, #MoreImagesPanel a",
+    "location": "href"
+  }
+
+}

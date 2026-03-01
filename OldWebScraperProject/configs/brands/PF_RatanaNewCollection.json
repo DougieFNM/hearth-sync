@@ -1,0 +1,27 @@
+{
+  "name": "Ratana",
+  "slug_name": "ratana",
+  "manufacturer": "Ratana",
+  "brand_sku":"RATNA",
+  "sku_parse": "%brand_id%-%sku%",
+  "baseUrls": {
+    "PF_Seating_Gemelli_Wicker,Cushion": "https://ratana.com/collection/gemelli/",
+    "PF_Seating_Hamptons_Wicker,Cushion": "https://ratana.com/collection/hamptons-2/"
+  },
+  "productList": {
+    "wrapper": ".products a.product-tab",
+    "fields": {
+      "name": "h6",
+      "productUrl": ["href", "self"],
+      "thumb": ["src", "span.image img"]
+    }
+  },
+  "productPage": {
+    "wrapper": "#single-product",
+    "fields": {
+      "sku": "#details p:nth-child(2) span.value",
+      "short_description": "#details",
+      "images": ["attr", "#main-image .swiper-wrapper .swiper-slide", "style"]
+    }
+  }
+}

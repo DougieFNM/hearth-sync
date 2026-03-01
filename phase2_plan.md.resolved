@@ -1,0 +1,184 @@
+# Phase 2: Client Operations Portal
+
+**Priority:** HIGH — Required before commercial launch  
+**Dependency:** Phase 1 (partial — manufacturers and products must exist in the catalog)  
+**Stack:** Next.js 14 App Router · Prisma · Supabase Auth · TypeScript
+
+> **Context:** WhyFire's biggest weakness is zero dealer self-service. This portal is our differentiator — full catalog control, real-time change visibility, and account management pulled from our Airtable client DB.
+
+---
+
+## Plan 2-A: Dealer Account Auth & Onboarding
+*Target: Dealer sign-in, account creation, and protected portal access*
+
+### Objective
+Dealers need a secure, authenticated portal to access their catalog management tools. This plan sets up Supabase Auth, dealer account provisioning, and the portal shell.
+
+### Current State
+- `DealerAccount` Prisma model exists (linked to Supabase `userId`)
+- [src/middleware.ts](file:///d:/WorkProjects/HearthProductCatalog/src/middleware.ts) handles auth routing (2.9 KB — likely has Supabase session checks)
+- `src/app/(auth)` folder exists (auth routes scaffold)
+- `src/app/(portal)` folder exists (10 children — portal pages scaffold)
+
+### Remaining Work
+
+#### [MODIFY] `src/app/(auth)` — Auth Pages
+- **Login page `/login`:** Email + password via Supabase Auth; redirect to `/portal/dashboard` on success
+- **Forgot Password page `/forgot-password`:** Supabase magic link / reset email flow
+- **Invite / Welcome page `/welcome`:** First-time setup for newly provisioned dealers (set password, confirm account details)
+
+#### [MODIFY] `src/middleware.ts`
+- Protect all `/portal/*` routes — redirect unauthenticated users to `/login`
+- Protect all `/admin/*` routes — restrict to admin role (check `user_metadata.role === 'admin'`)
+- Pass `dealerAccountId` through request context for all portal API calls
+
+#### [NEW] API route `/api/auth/provision` `POST` (admin-only)
+- Create a Supabase Auth user + `DealerAccount` record in one transaction
+- Generate invite link and send welcome email (SendGrid/SES)
+- Input: `{ companyName, contactName, email, subscriptionTier }`
+
+#### [MODIFY] Portal Layout `src/app/(portal)/layout.tsx`
+- Sidebar nav: Dashboard, Catalog, Activity, Settings
+- Top bar: dealer company name, subscription badge, user menu (profile, logout)
+- Session-aware: load `DealerAccount` for the current user on each request
+
+### Verification
+1. Navigate to `/portal/dashboard` while logged out → verify redirect to `/login`
+2. Log in with a test dealer account → verify redirect to `/portal/dashboard`
+3. Log in with an admin account → verify `/admin` is accessible; `/portal` resolves to dealer portal
+4. Call `/api/auth/provision` as admin → verify `DealerAccount` row created, invite email received
+
+---
+
+## Plan 2-B: Catalog Selection Interface
+*Target: Dealers browse and activate manufacturers/products for their site*
+
+### Objective
+Give dealers full self-service control over which products appear on their website. They can activate or deactivate entire manufacturers or individual products, and search/filter across the master catalog.
+
+### Current State
+- `DealerCatalogSelection` Prisma model exists (`dealerId`, `productId`, `isActive`, `status`)
+- No portal catalog UI has been built yet
+
+### Remaining Work
+
+#### [NEW] Portal — Catalog by Manufacturer `/portal/catalog`
+- Browsable list of all manufacturers in the master catalog
+- Per-manufacturer: logo, brand names, total product count, dealer's active count
+- Toggle to activate/deactivate **all products** from a manufacturer in one click
+- Status indicator: "Active (42 products)", "Inactive", "Partial (12/82 active)"
+
+#### [NEW] Portal — Product Browser `/portal/catalog/[manufacturerSlug]`
+- Filterable grid: fuel type, category, status, price range
+- Checkbox or toggle per product to include/exclude from dealer's active catalog
+- Product card: primary image, name, model number, fuel type, status badge
+- **Pending Review** tag for newly ingested products awaiting dealer activation
+
+#### [NEW] API routes for Catalog Selection
+- `GET /api/portal/catalog` — returns manufacturers with dealer's selection counts
+- `GET /api/portal/catalog/[manufacturerSlug]/products` — paginated products with dealer selection state
+- `POST /api/portal/catalog/selections` — bulk activate/deactivate `{ productIds[], isActive }`
+- `POST /api/portal/catalog/manufacturer/[id]/toggle` — activate/deactivate all for a manufacturer
+
+#### [MODIFY] `DealerActivityLog` — Auto-log on Selection Change
+- When dealer activates/deactivates products, write a `DealerActivityLog` entry: `"product_activated"` / `"product_deactivated"`
+
+### Verification
+1. Log in as a dealer; navigate to `/portal/catalog` → verify manufacturer list loads
+2. Toggle a manufacturer "on" → verify all its products appear as active in DB (`DealerCatalogSelection.isActive = true`)
+3. Deactivate a single product → verify only that product's record updates
+4. Check activity log: verify entries were written for the above actions
+5. Confirm product count badges update correctly on the manufacturer list
+
+---
+
+## Plan 2-C: Activity Log & Change Feed
+*Target: Real-time visibility into every catalog change — our biggest WhyFire differentiator*
+
+### Objective
+Dealers see a live feed of every meaningful event: new products from their active manufacturers, discontinued products, spec/image updates, and sync health. This replaces the "don't know what changed" problem WhyFire fails to solve.
+
+### Current State
+- `DealerActivityLog` Prisma model exists with `type`, `title`, `message`, `metadata`, `isRead`
+- The scraper engine (Phase 1-D) will write `AuditLog` entries; this plan connects those to dealer feeds
+
+### Remaining Work
+
+#### [NEW] Background Service — Dealer Notification Fan-Out
+- After each scraper sync, for every `AuditLog` entry (CREATED, UPDATED, DISCONTINUED):
+  - Find all dealers who have that brand active in their selection
+  - Write a `DealerActivityLog` entry per dealer:
+    - **New product**: `type = "product_added"`, status = `"pending_review"` on the `DealerCatalogSelection`
+    - **Discontinued**: `type = "product_discontinued"`, dealer can configure auto-remove or flag
+    - **Updated**: `type = "product_updated"`, notify of spec/image changes
+
+#### [NEW] Portal — Activity Feed Page `/portal/activity`
+- Chronological feed of `DealerActivityLog` entries
+- Filter by type: New Products / Discontinued / Updated / Sync Status
+- Per-entry actions:
+  - **New product**: "Activate" button → immediately adds to dealer catalog
+  - **Discontinued**: "Accept Removal" / "Keep Listed"
+  - **Updated**: "View Changes" → shows before/after diff of changed fields
+- Unread badge on nav sidebar (count of `isRead = false` entries)
+- Mark all as read button
+
+#### [NEW] API routes for Activity Feed
+- `GET /api/portal/activity` — paginated activity log, filter by type / date / isRead
+- `PATCH /api/portal/activity/[id]` — mark read, take action (activate/dismiss)
+- `PATCH /api/portal/activity/read-all` — mark all as read
+
+#### [NEW] Sync Status Widget
+- Inline on both Dashboard and Activity page: per-manufacturer last sync timestamp + status indicator (synced / error / pending)
+- Pulls from `ScraperJob` latest record per `ScraperConfig` for active manufacturers
+
+### Verification
+1. Run scraper for a brand a dealer has active → verify `DealerActivityLog` entries are created
+2. Navigate to `/portal/activity` → verify new entries appear in the feed with correct type labels
+3. Click "Activate" on a new product entry → verify `DealerCatalogSelection` record is created with `isActive = true`
+4. Dismiss a discontinued product → verify `DealerActivityLog.isRead = true` and `DealerCatalogSelection.status = "dismissed"`
+5. Verify unread count badge decrements correctly as items are actioned
+
+---
+
+## Plan 2-D: Dashboard, Notifications & Airtable Integration
+*Target: Summary dashboard, configurable email alerts, and Airtable client DB sync*
+
+### Objective
+The dashboard gives dealers a health-at-a-glance view of their catalog, and configurable notifications ensure they never miss important changes. Account provisioning syncs with the existing Airtable client database for billing and client management.
+
+### Remaining Work
+
+#### [NEW] Portal — Dashboard `/portal/dashboard`
+- **Stats cards:** Total active products · Products pending review · Manufacturers active · Recent changes (last 7 days)
+- **Recent activity strip:** Last 5 `DealerActivityLog` entries with quick-action buttons
+- **Sync health panel:** Each active manufacturer showing last sync time + status
+- **Quick actions:** "Browse Catalog" · "View Activity Feed" · "Configure Widget" (Phase 3 link)
+
+#### [NEW] Portal — Settings / Notifications `/portal/settings`
+- Email notification toggles:
+  - Notify me when new products are added from my active manufacturers
+  - Notify me when products are discontinued
+  - Notify me when product specs/images update
+  - Weekly catalog summary email
+- Notification frequency: immediately / daily digest / weekly digest
+- Saves to `DealerAccount.settings` JSON field
+
+#### [NEW] Notification Email System
+- Triggered by dealer fan-out service (Plan 2-C)
+- Respect dealer's notification preferences from `settings`
+- Templates via SendGrid/SES: new products digest, discontinued products alert, weekly summary
+- Include dealer's logo/branding where possible
+
+#### [NEW] Airtable Sync `/api/admin/airtable-sync`
+- Read existing client records from Airtable (company name, contact, subscription tier, status)
+- Match or create `DealerAccount` records in Postgres by email
+- Store `airtableRecordId` for ongoing two-way sync
+- Admin UI trigger: "Sync from Airtable" button on `/admin` dashboard
+- Schedule: run nightly or on-demand
+
+### Verification
+1. Navigate to `/portal/dashboard` → verify all stat cards show correct counts from DB
+2. Update notification settings → verify `DealerAccount.settings` JSON is updated in DB
+3. Trigger a scraper run for a dealer's active brand → verify email notification is received matching configured preferences
+4. Run Airtable sync from admin → verify `DealerAccount` records are created/updated with `airtableRecordId` populated
+5. Disable a notification type in settings → trigger the relevant scraper event; verify email is NOT sent

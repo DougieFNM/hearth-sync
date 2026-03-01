@@ -1,0 +1,28 @@
+{
+  "name": "Hargrove",
+  "slug_name": "hargrove",
+  "manufacturer": "Hargrove Premium Products",
+  "brand_sku":"HARG",
+  "sku_parse": "%brand_id%-%name_lowercase_underscored%",
+  "baseUrls": {
+    "GLOG_Vented Gas Log_Large Sets": "https://www.hargrovegaslogs.com/large-sets",
+    "GLOG_Vent-Free Gas Log_Ember Glow Series": "https://www.hargrovegaslogs.com/ember-glow-series",
+    "GLOG_Vent-Free Gas Log_Log Glow Series": "https://www.hargrovegaslogs.com/log-glow-series"
+  },
+  "productList": {
+    "wrapper": "#SITE_PAGES_TRANSITION_GROUP .wixui-gallery .wixui-gallery__item",
+    "fields": {
+      "name": "div[data-testid=\"gallery-item-title\"]",
+      "productUrl": ["href", "a"]
+    }
+  },
+  "productPage": {
+    "wrapper": "main#PAGES_CONTAINER div[data-testid=\"inline-content\"] div[data-testid=\"mesh-container-content\"]",
+    "fields": {
+      "short_description": ".SPY_vo div[data-testid=\"inline-content\"] div[data-testid=\"mesh-container-content\"]",
+      "images": ["src", "div.wixui-image wow-image img"]
+    }
+  }
+
+
+}

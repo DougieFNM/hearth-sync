@@ -1,0 +1,21 @@
+{
+  "name": "Wildfire",
+  "slug_name": "wildfire",
+  "manufacturer": "Wildfire Outdoor Living",
+  "brand_sku":"WILD",
+  "sku_parse": "%brand_id%-%name_lowercase_underscored%",
+  "baseUrls": {
+    "GRILLS_Built-In_Gas_Griddle": "https://wildfireoutdoorliving.com/griddles/",
+    "GRILLS_Built-In_Gas": "https://wildfireoutdoorliving.com/gas-grills/",
+    "GRILLS_Side-Burner_Gas": "https://wildfireoutdoorliving.com/burners/",
+    "GRILLS_Grill Accessory > Portable Cart Only_Gas_Portable Cart": "https://wildfireoutdoorliving.com/carts/"
+  },
+  "productList": {
+    "wrapper": ".container.main-content > .row > .wpb_row.vc_row-fluid.vc_row.full-width-section > .row_col_wrap_12.col.span_12.left",
+    "fields": {
+      "name": ".wpb_wrapper h2",
+      "short_description": ".wpb_wrapper p:nth-child(2)",
+      "thumb": ["src", ".hover-wrap img"]
+    }
+  }
+}

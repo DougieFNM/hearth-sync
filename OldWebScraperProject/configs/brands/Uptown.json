@@ -1,0 +1,25 @@
+{
+  "name": "Uptown Electric Fireplaces",
+  "slug_name": "uptown",
+  "manufacturer": "Enviro",
+  "brand_sku":"ULEF",
+  "sku_parse": "%brand_id%-%name_lowercase_underscored%",
+  "baseUrls": {
+    "FP_Insert_Electric_Traditional": "https://www.uptownfireplaces.com/category/"
+  },
+  "productList": {
+    "wrapper": "#catMenuTargetOuter .catModelOuter",
+    "fields": {
+      "name": "span.catModelHeadBold",
+      "productUrl": ["href", "a"]
+    }
+  },
+  "productPage": {
+    "wrapper": "div.entry-content",
+    "fields": {
+      "short_description": ".prodInfo1:nth-child(1)",
+      "description": ".prodInfo1:nth-child(2)",
+      "images": ["src", ".n2-ss-slide-background picture img"]
+    }
+  }
+}

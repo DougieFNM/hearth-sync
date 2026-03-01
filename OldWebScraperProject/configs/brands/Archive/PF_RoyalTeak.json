@@ -1,0 +1,33 @@
+{
+  "name": "Royal Teak",
+  "slug_name": "royal_teak",
+  "manufacturer": "Royal Teak",
+  "brand_sku":"RT",
+  "sku_parse": "%brand_id%-%sku%",
+  "baseUrls": {
+    "PF_Table_Tables_Wood": "https://www.royalteakcollection.com/tables.html",
+    "PF_Seating_Chair Benches_Wood,Fabric": "https://www.royalteakcollection.com/chairs-benches.html",
+    "PF_Seating_Lounge_Wood,Fabric_Lounge": "https://www.royalteakcollection.com/lounges.html",
+    "PF_Seating_Deep Seating_Wood_Cushion": "https://www.royalteakcollection.com/deep-seating.html",
+    "PF_Seating_Admiral_Wicker,Wood": "https://www.royalteakcollection.com/admiral.html",
+    "PF_Seating_Malibu_Wicker,Wood": "https://www.royalteakcollection.com/malibu.html",
+    "PF_Seating_Wicker_Wicker,Wood,Cushion": "https://www.royalteakcollection.com/wicker.html",
+    "PF_Accessory_Accessories_Wood": "https://www.royalteakcollection.com/accessories.html",
+    "PF_Seating_Cushions_Cushion_Cushion": "https://www.royalteakcollection.com/cushions.html"
+  },
+  "productList": {
+    "wrapper": "section.products > .container > div.row > .col-md-4.col-xs-6",
+    "fields": {
+      "name": ".text .title.h4 a",
+      "productUrl": ["href", ".text .title.h4 a"]
+    }
+  },
+  "productPage": {
+    "wrapper": "section.product > .main",
+    "fields": {
+      "short_description": ".product-flex-info > .clearfix > .clearfix",
+      "description": "#specs .content .row .col-md-8 p",
+      "images": ["src", ".owl-product-gallery .owl-item a img"]
+    }
+  }
+}

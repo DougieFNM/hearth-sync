@@ -1,0 +1,31 @@
+{
+  "name": "Ortal",
+  "slug_name": "ortal",
+  "manufacturer": "ORTAL",
+  "brand_sku":"ORT",
+  "sku_parse": "%brand_id%_%name_lowercase_underscored%",
+  "baseUrls": {
+    "gas-fireplaces": "https://www.ortalheat.com/fireplaces"
+  },
+  "productList": {
+    "wrapper": "ul#resources li.resource-item",
+    "fields": {
+      "name": "a h4",
+      "productUrl": ["href", "a"]
+    }
+  },
+  "productPage": {
+    "wrapper": ".body-container.container-fluid .hs_cos_wrapper",
+    "fields": {
+      "short_description": "#overview .slider-description",
+      "description": "#specs .specs",
+      "images": ["attr", "#overview .slick-active", [], "data-bg"]
+    }
+  },
+  "images": {
+    "page": "https://www.ortalheat.com/fireplaces",
+    "selector": ".featured-image img",
+    "location": "src",
+    "name": "alt"
+  }
+}

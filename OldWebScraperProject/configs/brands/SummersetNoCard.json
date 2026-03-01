@@ -1,0 +1,30 @@
+{
+  "name": "Summerset",
+  "slug_name": "Summerset",
+  "brand_sku":"SUMSET",
+  "sku_parse": "%brand_id%-%name_lowercase_underscored%",
+  "baseUrls": {
+    "FP_Built-In Grill_Gas_Sizzler Side": "https://summersetgrills.com/collections/sizzler-series-2021",
+    "FP_Freestanding Grill_Gas": "https://summersetgrills.com/collections/trl-2021",
+    "FP_Built-in Grill_Gas": "https://summersetgrills.com/collections/alturi-series"
+  },
+  "productList": {
+    "wrapper": ".list-products ul li",
+    "fields": {
+      "name": ".product__entry h3",
+      "productUrl": ["href", "a.product"],
+      "price": ".product__entry p"
+    }
+  },
+  "productPage": {
+    "wrapper": "main",
+    "fields": {
+      "images": ["src", ".slick-track img.w-full"],
+      "text_short_description": ".container > .items-center .w-full.mt-10 p:not(.mb-6), .container > .items-center .w-full.mt-10 p.mb-6 span",
+      "sku": "#tab2 dl dd.inline",
+      "all_description": ["#tab1 .w-80", false]
+    }
+  }
+
+
+}

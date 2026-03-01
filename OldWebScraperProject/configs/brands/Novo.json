@@ -1,0 +1,29 @@
+{
+  "name": "Novo",
+  "slug_name": "novo",
+  "manufacturer": "Novo",
+  "brand_sku":"NOVO",
+  "sku_parse": "%brand_id%-%name_lowercase_underscored%",
+  "baseUrls": {
+    "GRILLS_Built-In_Gas": "https://www.novogrills.com/novo-series-gas-grills",
+    "GRILLS_Built-In2_Gas": "https://www.novogrills.com/hone-1",
+    "GRILLS_Built-In3_Gas": "https://www.novogrills.com/alta-1"
+  },
+  "productList": {
+    "wrapper": ".summary-item-list-container .summary-item",
+    "fields": {
+      "name": ".summary-title a.summary-title-link",
+      "productUrl": ["href", ".summary-title a.summary-title-link"]
+    }
+  },
+  "productPage": {
+    "wrapper": "article#pdp",
+    "fields": {
+      "description": ".accordion-items-container .accordion-item__dropdown:nth-child(1) .accordion-item__description",
+      "short_description": ".pdp-form-wrapper.hidden-sm-down .pdp-details-excerpt",
+      "images": ["src", "img.pdp-gallery-slides-image"]
+    }
+  }
+
+
+}

@@ -1,0 +1,31 @@
+{
+  "baseUrl": "https://urbanafireplaces.com/",
+  "name": "Dimplex",
+  "manufacturer": "Glen Dimplex Americas",
+  "slug_name": "dimplex",
+  "brand_sku": "DIMPLEX",
+  "sku_parse": "%brand_id%-%model_id%",
+  "baseUrls": {
+    "linear-fireplaces": "https://app.salsify.com/catalogs/db78940b-6f96,-44e5-959b-70afc9c38103/products?filter=%3D%27Website%20Category%27%3A%27Linear%20Fireplaces%27&page=1",
+    "wallmounted-fireplaces": "https://app.salsify.com/catalogs/db78940b-6f96-44e5-959b-70afc9c38103/products?filter=%3D%27Website%20Category%27%3A%27Wall-Mounted%20Fireplaces%27&page=1"
+  },
+  "productList": {
+    "wrapper": "li.products-index-product .selectable-item-container .ember-view",
+    "fields": {
+      "name": "div > div > span",
+      "productUrl": ["attr", "div", ["prepend::https://app.salsify.com/catalogs/db78940b-6f96-44e5-959b-70afc9c38103/products/"], "data-product-id"],
+      "thumb": ["src", "div > img"]
+    }
+  },
+  "productPage": {
+    "wrapper": "main.main div.row:nth-child(6)",
+    "fields": {
+      "gather_element": "h5.product-pre-title > div > span",
+      "secondary_name": "span.product-title > div > span",
+      "short_description": ".product-description > div > span",
+      "description": ".product-feature-section",
+      "model_id": "h5.product-pre-title > div > span",
+      "images": ["src", ".product-profile-image .mfp-image img, div.product-asset-value--image-wrapper.mfp-image.ember-view img"]
+    }
+  }
+}

@@ -1,0 +1,31 @@
+[
+  {
+    "id":"1666887547",
+    "title":"Size",
+    "description":"",
+    "query_type":"product_ids",
+    "query_ids":"SAWGCTHD2216,SAWGCTHD2516,SAWGCTHD2816,SAWGCTHD3216,SAWGCTHD3516",
+    "default_option_id":"SAWGCTHD2216",
+    "thumbnail_id":"",
+    "thumbnail_src":"",
+    "quantity_min":1,
+    "quantity_max":1,
+    "priced_individually":true,
+    "shipped_individually":false,
+    "optional":false,
+    "discount":"",
+    "options_style":"dropdowns",
+    "pagination_style":"classic",
+    "display_prices":"absolute",
+    "show_sorting_options":false,
+    "show_filtering_options":false,
+    "product_title_visible":true,
+    "product_descr_visible":true,
+    "product_price_visible":true,
+    "product_thumb_visible":true,
+    "subtotal_visible_product":true,
+    "subtotal_visible_cart":true,
+    "subtotal_visible_orders":true,
+    "attribute_filters":[]
+  }
+]

@@ -1,0 +1,40 @@
+{
+  "name": "Astria",
+  "slug_name": "Astria",
+  "manufacturer": "Astria",
+  "brand_sku":"AST",
+  "sku_parse": "%brand_id%-%sku%",
+  "baseUrls": {
+    "GLOG_Vent-Free": "https://astria.us.com/product-category/gas-log-sets/?type=vent-free-gas-logs",
+    "GLOG_Vented": "https://astria.us.com/product-category/gas-log-sets/?type=vented-gas-logs",
+    "GLOG_Vent-Free,Outdoor": "https://astria.us.com/product-category/gas-log-sets/?type=outdoor-vent-free-gas-logs",
+    "GLOG_Vented,Outdoor": "https://astria.us.com/product-category/gas-log-sets/?type=outdoor-vented-gas-logs",
+    "FP_Fireplace_Wood_Traditional": "https://astria.us.com/product-category/wood-burning-fireplaces/",
+    "FP_Fireplace_Gas_Traditional,Vented": "https://astria.us.com/product-category/gas-fireplaces/?type=direct-vent-gas-fireplace,b-vent-gas-fireplace",
+    "FP_Fireplace_Gas_Contemporary,Vent-Free": "https://astria.us.com/product-category/gas-fireplaces/?type=vent-free-gas-fireplace",
+    "FP_Fireplace_Electric_Contemporary,Linear": "https://astria.us.com/product-category/electric-fireplaces/?design=contemporary",
+    "FP_Fireplace_Electric_Traditional": "https://astria.us.com/product-category/electric-fireplaces/?design=traditional",
+    "FP_Outdoor Fireplace_Wood_Traditional,Outdoor": "https://astria.us.com/product-category/outdoor-fireplaces/?type=wood-burning-fireplace",
+    "FP_Outdoor Fireplace_Gas_Traditional,Vent-Free,Outdoor": "https://astria.us.com/product-category/outdoor-fireplaces/?type=vent-free-gas-fireplace"
+  },
+  "productList": {
+    "wrapper": "ul.products li.product",
+    "fields": {
+      "name": "h3.product-title a",
+      "short_tags": ".product-attributes",
+      "productUrl": ["href", "h3.product-title a"],
+      "thumb": ["src", ".featured-image img"]
+    }
+  },
+  "productPage": {
+    "wrapper": "main#main",
+    "fields": {
+      "text_short_description": ".post-content.woocommerce-product-details__short-description",
+      "short_description": ".fusion-content-tb.fusion-content-tb-1",
+      "description": ".fusion-woo-additional-info-tb.fusion-woo-additional-info-tb-1",
+      "price": "p.price .woocommerce-Price-amount.amount bdi",
+      "all_description": ["ul.product-downloads li.fusion-li-item.product-downloads"],
+      "images": ["src", "img.zoomImg"]
+    }
+  }
+}

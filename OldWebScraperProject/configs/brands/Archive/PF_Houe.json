@@ -1,0 +1,18 @@
+{
+  "name": "Houe",
+  "slug_name": "houe",
+  "manufacturer": "Houe",
+  "brand_sku":"HOUE",
+  "sku_parse": "%brand_id%-%sku%",
+  "baseUrls": {
+    "PF_Seating_RECLIPS,CLICK,PAON_Bamboo,Plastic,Steel,Aluminum": "https://houe.com/PRODUCTS/Outdoor-Chairs",
+    "PF_Table_Outdoor Chairs_Bamboo,Plastic,Steel,Aluminum": "https://houe.com/PRODUCTS/Outdoor-Tables"
+  },
+  "productList": {
+    "wrapper": "div.layoutfieldwrapper.mergefield>div.vdcontent>div>div",
+    "fields": {
+      "productUrl": ["href", "a"],
+      "thumb": ["src", "h4.sectionheader img"]
+    }
+  }
+}

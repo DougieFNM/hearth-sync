@@ -1,0 +1,34 @@
+{
+  "name": "Enerzone",
+  "slug_name": "enerzone",
+  "manufacturer": "Enerzone International",
+  "brand_sku":"EZ",
+  "sku_parse": "%brand_id%-%name_lowercase_underscored%",
+  "baseUrls": {
+    "FP_Stove_Wood_Freestanding": "https://www.enerzone-intl.com/en/products/wood-stoves/",
+    "FP_Insert_Wood_Traditional": "https://www.enerzone-intl.com/en/products/wood-inserts/",
+    "FP_Fireplace_Wood_Traditional": "https://www.enerzone-intl.com/en/products/wood-fireplaces/"
+  },
+  "productList": {
+    "wrapper": ".p-list-items .p-list-item",
+    "fields": {
+      "name": "span.p-list-item-title",
+      "productUrl": ["href", "a.p-list-item-link"]
+    }
+  },
+  "productPage": {
+    "wrapper": "main.main-content",
+    "fields": {
+      "short_description": "#description .col-md-8 .site-margin div",
+      "description": ".p-head-content .p-head-table",
+      "old_description": "#fiche-technique .col-md-8.col-md-pull-4",
+      "sku": ".p-head-content .p-head-model"
+    }
+  },
+  "images": {
+    "wrapper": "main.main-content",
+    "selector": "#description .col-md-4 .site-margin a.hd-img",
+    "location": "href"
+  }
+
+}

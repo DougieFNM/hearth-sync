@@ -1,0 +1,47 @@
+{
+  "name": "Ratana",
+  "slug_name": "ratana",
+  "manufacturer": "Ratana",
+  "brand_sku":"RATNA",
+  "sku_parse": "%brand_id%-%sku%",
+  "baseUrls": {
+    "PF_Seating_Boston_Wicker,Cushion": "https://ratana.com/collection/boston-2/",
+    "PF_Seating,Table_Biltmore_Wicker,Aluminum": "https://ratana.com/collection/biltmore-2/",
+    "PF_Seating,Table_Bolano_Aluminum,Cushion": "https://ratana.com/collection/bolano-2/",
+    "PF_Seating,Table_Cabo San Lucas_Wicker,Aluminum": "https://ratana.com/collection/cabo-san-lucas-2/",
+    "PF_Seating,Table_Coconut Grove_Wicker Durarope,Cushion,,Aluminum": "https://ratana.com/collection/coconut-grove-2/",
+    "PF_Seating,Table_Coco Rico_Wicker Durarope,Sling,Aluminum": "https://ratana.com/collection/coco-rico/",
+    "PF_Seating,Table_Coral Gables_Wicker Durarope,Cushion,Aluminum": "https://ratana.com/collection/coral-gables/",
+    "PF_Seating,Table_Cubo_Wicker Durarope,Cushion,Aluminum": "https://ratana.com/collection/cubo-2/",
+    "PF_Seating,Table_Diva_Wicker Durarope,Cushion,Aluminum": "https://ratana.com/collection/diva/",
+    "PF_Seating,Table_Lineas_Wicker Durarope,Cushion,Aluminum": "https://ratana.com/collection/lineas/",
+    "PF_Seating,Table_Lucia_Aluminum,Cushion": "https://ratana.com/collection/lucia-2/",
+    "PF_Seating_Milano_Aluminum,Cushion": "https://ratana.com/collection/milano/",
+    "PF_Seating,Table_Park Lane_Wicker,Cushion,Aluminum": "https://ratana.com/collection/park-lane-2/",
+    "PF_Seating,Table_Poinciana_Wicker Durarope,Cushion,Aluminum": "https://ratana.com/collection/poinciana-2/",
+    "PF_Seating,Table_Portfino_Wicker,Cushion,Glass,Aluminum": "https://ratana.com/collection/portfino-2/",
+    "PF_Seating_Giro_Wicker Durarope_Round Woven Stool": "https://ratana.com/collection/giro/",
+    "PF_Seating_Ria_Wicker Durarope,Aluminum": "https://ratana.com/collection/ria/",
+    "PF_Seating_St. Martin_Cushion,Wicker,Aluminum": "https://ratana.com/collection/st-martin/",
+    "FP_Fire Pit_Gas_Fire Table,Media": "https://ratana.com/collection/fiamma/",
+    "PF_Seating,Table_Limo_Aluminum,Cushion": "https://ratana.com/collection/limo/",
+    "PF_Table_Alinea_Aluminum": "https://ratana.com/collection/alinea/",
+    "PF_Seating,Table_Canbria_Aluminum": "https://ratana.com/collection/canbria/"
+  },
+  "productList": {
+    "wrapper": ".products a.product-tab",
+    "fields": {
+      "name": "h6",
+      "productUrl": ["href", "self"],
+      "thumb": ["src", "span.image img"]
+    }
+  },
+  "productPage": {
+    "wrapper": "#single-product",
+    "fields": {
+      "sku": "#details p:nth-child(2) span.value",
+      "short_description": "#details",
+      "images": ["attr", "#main-image .swiper-wrapper .swiper-slide", "style"]
+    }
+  }
+}

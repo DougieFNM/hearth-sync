@@ -1,0 +1,35 @@
+{
+  "name": "Kozy Heat",
+  "slug_name": "Kozy",
+  "manufacturer": "Elmira Stove Works",
+  "brand_sku":"ELMIRA",
+  "sku_parse": "%brand_id%-%name_lowercase_underscored%",
+  "baseUrls": {
+    "FP_Insert_Gas": "https://www.kozyheat.com/products/gas-fireplace-inserts/",
+    "FP_Fireplace_Gas": "https://www.kozyheat.com/products/gas-fireplaces/",
+    "FP_Stove_Gas": "https://www.kozyheat.com/products/gas-stoves/",
+    "FP_Fireplace_Wood": "https://www.kozyheat.com/products/wood-burning-fireplaces/",
+    "FP_Fireplace_Electric": "https://www.kozyheat.com/products/electric_fireplaces/"
+  },
+  "productList": {
+    "wrapper": ".productWrapper .productDiv",
+    "fields": {
+      "name": ".productTitle span.productModel",
+      "productUrl": ["href", ".productLearnMore a"]
+    }
+  },
+  "productPage": {
+    "wrapper": ".wrapper .wrapper_inner",
+    "fields": {
+      "files": {
+        "type": "list",
+        "wrapper": ".vc_custom_1442573150657 tr a, .vc_custom_1442573444555 tr a",
+        "name": "self",
+        "link_attr": ["self", "href"]
+      },
+      "short_description": ".productDetailText"
+    }
+  }
+
+
+}

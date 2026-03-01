@@ -1,0 +1,28 @@
+{
+  "name": "Woodard",
+  "slug_name": "woodard",
+  "manufacturer": "Woodard",
+  "brand_sku":"WD",
+  "sku_parse": "%brand_id%-%sku%",
+  "baseUrls": {
+    "PF_Table_Casa_Cast Aluminum": "https://www.woodard-furniture.com/residential/products/by-collection/casa.html",
+    "PF_Seating_Casa_Cast Aluminum": "https://www.woodard-furniture.com/residential/products/by-collection/casa.html?p=2"
+  },
+  "productList": {
+    "wrapper": "section#maincontent .grid.products-grid ol.products li.item.product",
+    "fields": {
+      "name": ".product-item-details h5.name a.product-item-link",
+      "productUrl": ["href", ".product-item-details a.product-item-link"],
+      "sku": ".product-item-details .product.sku.product-item-sku"
+    }
+  },
+  "productPage": {
+    "wrapper": "section#maincontent",
+    "fields": {
+      "sku": ".product.attribute.sku div.value",
+      "short_description": ".product.attribute.overview .value p",
+      "description": "#product-attribute-specs-table",
+      "images": ["src", ".product.media img.img-fluid"]
+    }
+  }
+}

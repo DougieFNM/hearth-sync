@@ -1,0 +1,32 @@
+{
+  "name": "Berlin Gardens",
+  "slug_name": "berlin_gardens",
+  "manufacturer": "Berlin Gardens",
+  "brand_sku":"BG",
+  "sku_parse": "%brand_id%-%name_lowercase_underscored%",
+  "baseUrls": {
+    "PF_Seating_Classic Terrace": "https://berlingardensllc.com/product-tag/bg-classic-terrace-collection/",
+    "PF_Seating_Comfo Back": "https://berlingardensllc.com/product-tag/bg-comfo-back-collection/",
+    "PF_Seating_Cozi Back": "https://berlingardensllc.com/product-tag/bg-cozi-back-collection/",
+    "PF_Table_Homestead": "https://berlingardensllc.com/product-tag/bg-homestead-collection/",
+    "PF_Table_Harbor": "https://berlingardensllc.com/product-tag/bg-harbor-collection/",
+    "PF_Seating_Bristol": "https://berlingardensllc.com/product-tag/bg-bristol-collection/"
+  },
+  "productList": {
+    "wrapper": "ul.products li",
+    "fields": {
+      "name": "h2",
+      "productUrl": ["href", "a.woocommerce-LoopProduct-link"]
+    }
+  },
+  "productPage": {
+    "wrapper": "main.content",
+    "fields": {
+      "short_description": ".summary .product_toggle",
+      "sku": ".summary p.product-page-sku",
+      "images": ["src", ".woocommerce-product-gallery__wrapper div a img"]
+    }
+  }
+
+
+}

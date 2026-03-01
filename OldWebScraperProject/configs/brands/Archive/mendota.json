@@ -1,0 +1,26 @@
+{
+  "name": "Mendota",
+  "slug_name": "mendota",
+  "manufacturer": "Mendota Hearth",
+  "brand_sku":"MEND",
+  "sku_parse": "%brand_id%-%name_lowercase_underscored%",
+  "baseUrls": {
+    "FP_Insert_Gas": "https://mendotahearth.com/products/gas-inserts/",
+    "FP_Fireplace_Gas": "https://mendotahearth.com/products/gas-fireplaces/"
+  },
+  "productList": {
+    "wrapper": "#main-content .shape-showcase-module .grid ul.models > li",
+    "fields": {
+      "name": "p.model-title",
+      "short_description": ".desc p",
+      "description": "nav ul.model-docs li.viewing-area",
+      "thumb": ["src", "div.model-image figure > img.b-lazy"]
+    }
+  },
+  "images": {
+    "wrapper": "#product_gallery .wps-component-products-images",
+    "selector": "img.wps-product-image",
+    "location": "src"
+  }
+
+}

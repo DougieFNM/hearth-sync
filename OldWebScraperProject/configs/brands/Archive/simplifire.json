@@ -1,0 +1,26 @@
+{
+  "baseUrl": "https://www.simplifire.com/",
+  "name": "SimpliFire",
+  "manufacturer": "HHT",
+  "slug_name": "simplifire",
+  "brand_sku": "SIMF",
+  "sku_parse": "%brand_id%-%name_lowercase_underscored%",
+  "productList": {
+    "wrapper": {
+      "linear-fireplaces": ".mainNav div:nth-child(1) .secondaryNav a",
+      "traditional-fireplaces": ".mainNav div:nth-child(2) .secondaryNav a"
+    },
+    "fields": {
+      "name": "li.navItem",
+      "productUrl": ["href", "self"]
+    }
+  },
+  "productPage": {
+    "wrapper": "div#content",
+    "fields": {
+      "short_description": "p.lead",
+      "description": ".productFeatureList.container-fluid.large .features ",
+      "images": ["src", "img.radius25, .sixteenNineImage img"]
+    }
+  }
+}

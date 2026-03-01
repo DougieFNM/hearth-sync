@@ -1,0 +1,32 @@
+{
+  "name": "Valor",
+  "slug_name": "valor",
+  "manufacturer": "Valor Fireplaces",
+  "brand_sku":"VAL",
+  "sku_parse": "%brand_id%_%name_lowercase_underscored%",
+  "baseUrls": {
+
+  },
+  "productList": {
+    "wrapper": "",
+    "fields": {
+      "name": "h4",
+      "thumb": ["src", "a img"],
+      "productUrl": ["href", "a"]
+    }
+  },
+  "productPage": {
+    "wrapper": "#page_block_1 .col-1-1",
+    "fields": {
+      "short_description": ".product-overview.block .row.justify-content-between .product-overview--content",
+      "description": ".product-overview.block .row.justify-content-between .product-overview--specifications",
+      "images": ["background-image", "#gallery .container-fluid .product-gallery--slider_item-image"]
+    }
+  },
+  "images": {
+    "base": "https://www.valorfireplaces.com",
+    "wrapper": "#page_block_1",
+    "selector": ".product-gallery--slider_item-image",
+    "location": "background-image"
+  }
+}

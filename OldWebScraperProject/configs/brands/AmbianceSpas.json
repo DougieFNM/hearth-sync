@@ -1,0 +1,26 @@
+{
+  "name": "Ambiance",
+  "slug_name": "ambiance_spa",
+  "manufacturer": "Ambiance Fireplaces",
+  "brand_sku":"AMB",
+  "sku_parse": "%brand_id%-%name_lowercase_underscored%",
+  "baseUrls": {
+    "POOL_Spa": "https://ambiancefireplaces.com/products/spas/"
+  },
+  "productList": {
+    "wrapper": "ul.flex.gut80 li.f50.f-sm-100",
+    "fields": {
+      "name": "a.display-block .text-center h4",
+      "thumb": ["src", "a.display-block .text-center img"],
+      "productUrl": ["href", "a.display-block"]
+    }
+  },
+  "productPage": {
+    "wrapper": ".summary-wrapper.flex",
+    "fields": {
+      "images": ["src", ".woocommerce-product-gallery__wrapper img"],
+      "short_description": ".summary-inner.overflow-hidden .text-average.sans ",
+      "description": ".section-product-specifications-table"
+    }
+  }
+}

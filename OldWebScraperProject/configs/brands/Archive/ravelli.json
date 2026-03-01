@@ -1,0 +1,27 @@
+{
+  "baseUrl": "https://usa.ravelligroup.it/",
+  "name": "Ravelli",
+  "slug_name": "ravelli",
+  "manufacturer": "Ravelli",
+  "brand_sku": "RAV",
+  "sku_parse": "%brand_id%-%name_lowercase_underscored%",
+  "baseUrls": {
+    "FP_Stove_Pellet_Freestanding": "https://usa.ravelligroup.it/cat/74-stufe/",
+    "FP_Fireplace_Pellet": "https://usa.ravelligroup.it/cat/76-camini/"
+  },
+  "productList": {
+    "wrapper": ".containerAllProdsForFilter div.prodottoWrapper",
+    "fields": {
+      "name": ".detailProd a",
+      "productUrl": ["href", ".imageProd a"],
+      "thumb": ["src", ".imageProd a img"]
+    }
+  },
+  "productPage": {
+    "wrapper": "#schedaProdotto",
+    "fields": {
+      "short_description": "#ulCaratteristiche",
+      "images": ["src", "a.lightBoxPhoto img"]
+    }
+  }
+}

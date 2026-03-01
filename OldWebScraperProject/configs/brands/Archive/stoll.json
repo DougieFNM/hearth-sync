@@ -1,0 +1,31 @@
+{
+  "name": "Stoll",
+  "slug_name": "stoll",
+  "manufacturer": "Stoll",
+  "brand_sku":"STOLL",
+  "sku_parse": "%brand_id%-%name_lowercase_underscored%",
+  "baseUrls": {
+    "modern-line": "https://www.stollindustries.com/fireplace-products/fireplace-accessories"
+  },
+  "productList": {
+    "wrapper": ".fl-row.fl-row-full-width.fl-row-bg-none .fl-row-content.fl-row-fixed-width.fl-node-content .fl-col-group .fl-col.fl-col-small",
+    "fields": {
+      "name": ".fl-module-rich-text .fl-rich-text span:nth-child(0)",
+      "thumb": ["src", " img"]
+    }
+  },
+  "productPage": {
+    "wrapper": "#wrapper .content section .container .row:nth-child(2) col-md-10",
+    "fields": {
+      "short_description": "#tab-info",
+      "images": ["src", "img"]
+    }
+  },
+  "images": {
+    "page": "https://www.stollindustries.com/fireplace-products/fireplace-accessories",
+    "selector": "img.fl-photo-img",
+    "location": "src",
+    "name": "title"
+  }
+
+}

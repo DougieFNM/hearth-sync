@@ -1,0 +1,35 @@
+{
+  "name": "Woodhaven",
+  "slug_name": "woodhaven-covers",
+  "manufacturer": "The Woodhaven American Original",
+  "brand_sku":"WHAV",
+  "sku_parse": "%brand_id%-%name_lowercase_underscored%",
+  "baseUrls": {
+    "accessories": "https://firewoodracks.com/Carts_Accessories.html#!/Carts-&-Accessories/c/3582310",
+    "accessories-1": "https://firewoodracks.com/Carts_Accessories.html#!/Carts-&-Accessories/c/3582310/offset=9",
+    "black-covers": "https://firewoodracks.com/Covers.html#!/Black-Standard-Covers/c/13523403",
+    "black-full-covers": "https://firewoodracks.com/Covers.html#!/Black-Full-Covers/c/13523406",
+    "black-full-covers-1": "https://firewoodracks.com/Covers.html#!/Black-Full-Covers/c/13523406/offset=9",
+    "brown-covers": "https://firewoodracks.com/Covers.html#!/Brown-Standard-Covers/c/15050187",
+    "brown-covers-1": "https://firewoodracks.com/Covers.html#!/Brown-Standard-Covers/c/15050187/offset=9",
+    "brown-full-covers": "https://firewoodracks.com/Covers.html#!/Brown-Full-Covers/c/15050185",
+    "brown-full-covers-1": "https://firewoodracks.com/Covers.html#!/Brown-Full-Covers/c/15050185/offset=9",
+    "mossy-oak-covers": "https://firewoodracks.com/Covers.html#!/Mossy-Oak-Standard-Covers/c/15050188",
+    "mossy-oak-full-covers": "https://firewoodracks.com/Covers.html#!/Mossy-Oak-Full-Covers/c/15050184"
+  },
+  "productList": {
+    "wrapper": ".grid__wrap .grid-product",
+    "fields": {
+      "name": "div.grid-product__title-inner",
+      "productUrl": ["href", "a.grid-product__title"]
+    }
+  },
+  "productPage": {
+    "wrapper": ".ec-store__product-page",
+    "fields": {
+      "short_description": "#productDescription",
+      "images": ["src", "img.details-gallery__picture"]
+    }
+  }
+
+}

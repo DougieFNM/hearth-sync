@@ -1,0 +1,27 @@
+{
+  "name": "Tulikivi",
+  "slug_name": "tulikivi",
+  "manufacturer": "Tulikivi",
+  "brand_sku":"TULKV",
+  "sku_parse": "%brand_id%-%name_beginning%",
+  "baseUrls": {
+    "modern-line": "https://www.tulikivi.com/usa-can/products/modern_line",
+    "classic-line": "https://www.tulikivi.com/usa-can/products/classic_line",
+    "corner-and-bay-models": "https://www.tulikivi.com/usa-can/products/Special_orders"
+  },
+  "productList": {
+    "wrapper": "#fp_columns .box",
+    "fields": {
+      "name": ".content .wrap .inner h3",
+      "productUrl": ["href", ".content .wrap .inner a"]
+    }
+  },
+  "productPage": {
+    "wrapper": "div#content",
+    "fields": {
+      "short_description": "#top_category #category_description .body",
+      "description": "#fp_columns .box:nth-child(3) .content .inner",
+      "do_not_gather_urls_with": "docs"
+    }
+  }
+}

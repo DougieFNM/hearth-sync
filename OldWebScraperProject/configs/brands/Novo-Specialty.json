@@ -1,0 +1,29 @@
+{
+  "name": "Novo",
+  "slug_name": "novo-special",
+  "manufacturer": "Novo",
+  "brand_sku":"NOVO",
+  "sku_parse": "%brand_id%-%name_lowercase_underscored%",
+  "baseUrls": {
+    "GRILLS_Built-In_Gas": "https://www.novogrills.com/novo-products/burners?tag=Power%20Burners",
+    "GRILLS_Side Burner_Gas": "https://www.novogrills.com/novo-products/burners?tag=Side%20Burners",
+    "GRILLS_Warming Drawer_Electric": "https://www.novogrills.com/novo-products/burners?tag=Warming%20Drawers"
+  },
+  "productList": {
+    "wrapper": ".products-flex-container .grid-item",
+    "fields": {
+      "name": "a section.grid-meta-wrapper .grid-title",
+      "productUrl": ["href", "a.grid-item-link.product-lists-item"]
+    }
+  },
+  "productPage": {
+    "wrapper": "article#pdp",
+    "fields": {
+      "description": ".accordion-items-container .accordion-item__dropdown:nth-child(1) .accordion-item__description",
+      "short_description": ".pdp-form-wrapper.hidden-sm-down .pdp-details-excerpt",
+      "images": ["src", "img.pdp-gallery-slides-image"]
+    }
+  }
+
+
+}

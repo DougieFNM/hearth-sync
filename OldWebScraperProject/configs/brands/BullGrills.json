@@ -1,0 +1,34 @@
+{
+  "name": "Bull Grills",
+  "slug_name": "bull",
+  "manufacturer": "Bull ",
+  "brand_sku":"BULL",
+  "sku_parse": "%brand_id%-%name_lowercase_underscored%",
+  "baseUrls": {
+    "GRILLS_Kitchen Island_Gas3": "https://bullbbq.com/product-category/outdoor-kitchens/faux-rock-outdoor-kitchen-collection/",
+    "GRILLS_Kitchen Island_Gas2": "https://bullbbq.com/product-category/outdoor-kitchens/regular-program-outdoor-kitchen-collection/page/2/",
+    "GRILLS_Kitchen Island_Gas": "https://bullbbq.com/product-category/outdoor-kitchens/regular-program-outdoor-kitchen-collection/",
+    "GRILLS_Built-In_Gas": "https://bullbbq.com/product-category/grills/grill-heads/",
+    "GRILLS_Cart_Gas": "https://bullbbq.com/product-category/grills/grill-carts/",
+    "GRILLS_Oven,Pizza Oven_Wood,Gas": "https://bullbbq.com/product-category/pizza/pizza-heads/",
+    "GRILLS_Fire Pit_Gas": "https://bullbbq.com/product-category/fire-features/fire-pits/",
+    "GRILLS_Fire Table_Gas": "https://bullbbq.com/product-category/fire-features/fire-tables/"
+  },
+  "productList": {
+    "wrapper": "ul.products li.product",
+    "fields": {
+      "name": "a h2.woocommerce-loop-product__title",
+      "thumb": ["src", "img.attachment-woocommerce_thumbnail"],
+      "productUrl": ["href", "a"]
+    }
+  },
+  "productPage": {
+    "wrapper": "div[data-elementor-type=\"product\"]",
+    "fields": {
+      "short_description": ".woocommerce-product-details__short-description",
+      "description": "#tab-common_tab",
+      "sku": "div[style=\"text-align:center; font-family:Teko;\"]",
+      "price": "span.woocommerce-Price-amount.amount bdi"
+    }
+  }
+}

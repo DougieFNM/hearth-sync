@@ -1,0 +1,29 @@
+{
+  "name": "Hargrove",
+  "slug_name": "hargrove",
+  "manufacturer": "Hargrove Premium Products",
+  "brand_sku":"HARG",
+  "sku_parse": "%brand_id%-%name_lowercase_underscored%",
+  "baseUrls": {
+    "GLOG_Vented Gas Log_Radiant Heat": "https://www.hargrovegaslogs.com/radiant-heat",
+    "GLOG_Vented Gas Log_Charred Styles": "https://www.hargrovegaslogs.com/charred-styles",
+    "GLOG_Vented Gas Log_Fresh Cut": "https://www.hargrovegaslogs.com/fresh-cut",
+    "GLOG_Vented Gas Log_Pinnacle Series": "https://www.hargrovegaslogs.com/rumford-sets"
+  },
+  "productList": {
+    "wrapper": "#SITE_PAGES_TRANSITION_GROUP .wixui-gallery .wixui-gallery__item",
+    "fields": {
+      "name": "div[data-testid=\"gallery-item-title\"]",
+      "productUrl": ["href", "a"]
+    }
+  },
+  "productPage": {
+    "wrapper": "main#PAGES_CONTAINER div[data-testid=\"inline-content\"] div[data-testid=\"mesh-container-content\"]",
+    "fields": {
+      "short_description": ".SPY_vo div[data-testid=\"inline-content\"] div[data-testid=\"mesh-container-content\"]",
+      "images": ["src", "div.wixui-image wow-image img"]
+    }
+  }
+
+
+}

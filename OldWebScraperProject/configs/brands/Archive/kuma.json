@@ -1,0 +1,32 @@
+{
+  "name": "Kuma",
+  "slug_name": "kuma",
+  "manufacturer": "Kuma",
+  "brand_sku":"KUMA",
+  "sku_parse": "%brand_id%-%name_lowercase_underscored%",
+  "baseUrls": {
+    "FP_Stove_Wood_Freestanding": "https://www.kumastoves.com/Content/Page/wood-stoves",
+    "FP_Insert_Wood_Traditional": "https://www.kumastoves.com/Content/Page/wood-inserts",
+    "FP_Stove_Oil_Pedestal": "https://www.kumastoves.com/Content/Page/oil-stove"
+  },
+  "productList": {
+    "wrapper": ".container-fluid.main-body-content .thumb-pad.maxheight",
+    "fields": {
+      "name": ".caption h2",
+      "productUrl": ["href", "a.btn-primary.btn"]
+    }
+  },
+  "productPage": {
+    "wrapper": "section.content-wrapper .col-md-8",
+    "fields": {
+      "short_description": ".product-custom-field-1 p",
+      "description": ".product-custom-field-1 div.container"
+    }
+  },
+  "images": {
+    "wrapper": "section.content-wrapper .col-md-4",
+    "selector": ".sp-wrap a.html5lightbox",
+    "location": "href"
+  }
+
+}

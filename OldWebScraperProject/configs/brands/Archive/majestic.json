@@ -1,0 +1,32 @@
+{
+  "baseUrl": "https://www.majesticproducts.com/browse",
+  "name": "Majestic",
+  "manufacturer": "HHT",
+  "slug_name": "majestic",
+  "brand_sku": "MHS",
+  "sku_parse": "%brand_id%-%name_lowercase_underscored%",
+  "baseUrls": {
+    "traditional-gas-fireplaces": "https://www.majesticproducts.com/browse/traditional-gas-fireplaces",
+    "linear-gas-fireplaces": "https://www.majesticproducts.com/browse/linear-and-contemporary-gas-fireplaces",
+    "multi-sided-gas-fireplaces": "https://www.majesticproducts.com/browse/multi-sided-gas-fireplaces",
+    "gas-inserts": "https://www.majesticproducts.com/browse/gas-fireplace-inserts",
+    "wood-fireplaces": "https://www.majesticproducts.com/browse/wood-burning-fireplaces",
+    "outdoor-fireplaces": "https://www.majesticproducts.com/browse/wood-burning-fireplaces"
+  },
+  "productList": {
+    "wrapper": "ul.row.products-list li",
+    "fields": {
+      "name": "a:nth-child(2) h2:nth-child(1) strong",
+      "productUrl": ["href", "a:nth-child(2)"],
+      "thumb": ["src", ".product-list-image img"]
+    }
+  },
+  "productPage": {
+    "wrapper": "div.container.content",
+    "fields": {
+      "short_description": "#maincontent_0_divDescription p:nth-child(1)",
+      "description": "#maincontent_0_divDescription > ul",
+      "images": ["src", "#Accessories .row img"]
+    }
+  }
+}

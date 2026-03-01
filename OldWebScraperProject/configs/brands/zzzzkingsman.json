@@ -1,0 +1,34 @@
+{
+  "baseUrl": "https://kingsmanind.com/collection/fireplaces/",
+  "name": "Kingsman Fireplaces",
+  "manufacturer": "Kingsman",
+  "slug_name": "kingsman",
+  "brand_sku": "KING",
+  "sku_parse": "%brand_id%-%name_lowercase_underscored%",
+  "baseUrls": {
+    "direct-vent": "https://kingsmanind.com/collection/direct-vent/",
+    "multi-sided": "https://kingsmanind.com/collection/multi-sided/",
+    "vent-free": "https://kingsmanind.com/collection/vent-free/",
+    "inserts-direct-vent": "https://kingsmanind.com/collection/inserts-direct-vent/",
+    "stoves-direct-vent": "https://kingsmanind.com/collection/direct-vent-freestanding-stoves/",
+    "stoves-vent-free": "https://kingsmanind.com/collection/vent-free-freestanding-stoves/",
+    "fire-pits": "https://kingsmanind.com/collection/fire-pits/",
+    "outdoor-fireplaces": "https://kingsmanind.com/collection/outdoor-fireplaces/",
+    "burners": "https://kingsmanind.com/collection/burners/"
+  },
+  "productList": {
+    "wrapper": "div.col-lg-4.col-md-4.col-sm-4.col-xs-12.test",
+    "fields": {
+      "name": "a div.col-md-12.col-sm-12.col-xs-12 h3",
+      "productUrl": ["href", "a.collection-item"]
+    }
+  },
+  "productPage": {
+    "wrapper": "div.container.single-content",
+    "fields": {
+      "short_description": "div.col-lg-9.col-md-9.col-sm-12.col-xs-12 > p",
+      "description": "#tab2?#tab1",
+      "images": ["background-image-css", "ul.unslider-wrap li"]
+    }
+  }
+}

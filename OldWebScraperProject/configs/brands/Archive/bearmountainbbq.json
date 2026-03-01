@@ -1,0 +1,30 @@
+{
+  "baseUrl": "https://bearmountainbbq.com/collections/frontpage",
+  "name": "Bear Mountain BBQ Woods",
+  "manufacturer": "Bear Mountain BBQ",
+  "slug_name": "bear_mountain_bbq",
+  "brand_sku": "BEAR_BBQ",
+  "sku_parse": "%brand_id%-%productId%",
+  "baseUrls": {
+    "grill-pellets": "https://bearmountainbbq.com/collections/frontpage"
+  },
+  "productList": {
+    "wrapper": "div#Collection .grid__item--collection-template",
+    "fields": {
+      "dont_gather": [1, 2],
+      "name": ".product-card__title",
+      "productUrl": ["href", "a.grid-view-item__link"],
+      "productId": ["attr", ".product-single__reviews-stars > div", ["trim"], "data-bv-product-id"],
+      "thumb": ["currentSrc","img.grid-view-item__image"],
+      "price": ".price-item--regular"
+    }
+  },
+  "productPage": {
+    "wrapper": "div#shopify-section-product-template",
+    "fields": {
+      "text_description": ".product-extra .pairs-well .content p",
+      "text_short_description": ".product-single__description.small--hide",
+      "images": ["href", "a.product-single__thumbnail"]
+    }
+  }
+}

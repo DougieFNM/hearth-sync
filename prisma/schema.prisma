@@ -1,0 +1,560 @@
+generator client {
+  provider   = "prisma-client-js"
+  engineType = "binary"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// ============================================================
+// PHASE 1: Master Product Catalog Engine
+// ============================================================
+
+model Manufacturer {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  slug        String   @unique
+  website     String?
+  description String?
+  logoUrl     String?
+  country     String?  @default("US")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  brands       Brand[]
+  integrations ManufacturerIntegration[]
+
+  @@map("manufacturers")
+}
+
+model Brand {
+  id             String   @id @default(cuid())
+  name           String
+  slug           String   @unique
+  manufacturerId String
+  website        String?
+  logoUrl        String?
+  brandSku       String?  // 3-letter abbreviation (e.g., "HGL" for Heat & Glo)
+  isActive       Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  manufacturer   Manufacturer    @relation(fields: [manufacturerId], references: [id], onDelete: Cascade)
+  products       Product[]
+  scraperConfigs ScraperConfig[]
+  scraperWorkflows ScraperWorkflow[]
+
+  @@map("brands")
+}
+
+model Product {
+  id               String        @id @default(cuid())
+  brandId          String
+  name             String
+  slug             String
+  modelNumber      String?
+  sku              String?       @unique
+  status           ProductStatus @default(ACTIVE)
+
+  ventingType      String?       // direct vent, vent free, B-vent, natural vent, etc.
+  btuInput         Int?
+  btuOutput        Int?
+  efficiencyRating Decimal?      @db.Decimal(5, 2)
+  width            Decimal?      @db.Decimal(8, 2)
+  height           Decimal?      @db.Decimal(8, 2)
+  depth            Decimal?      @db.Decimal(8, 2)
+  weight           Decimal?      @db.Decimal(8, 2)
+  shortDescription String?       @db.Text
+  description      String?       @db.Text
+  priceMap         Decimal?      @db.Decimal(10, 2) // MAP price
+  priceMsrp        Decimal?      @db.Decimal(10, 2) // MSRP price
+  productUrl       String?       // Source URL
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+  discontinuedAt   DateTime?
+
+  brand       Brand              @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  fuelTypes    FuelType[]         @relation("ProductFuelTypes")
+  productTypes ProductType[]      @relation("ProductProductTypes")
+  categories  ProductCategory[]  @relation("ProductCategories")
+  images     ProductImage[]
+  documents  ProductDocument[]
+  specs      ProductSpec[]
+  auditLogs  AuditLog[]
+
+  // Phase 2+
+  dealerSelections DealerCatalogSelection[]
+  leads           Lead[]
+  estimateItems   EstimateItem[]
+
+  @@unique([brandId, slug])
+  @@index([status])
+
+  @@index([brandId])
+  @@map("products")
+}
+
+model FuelType {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  slug      String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  products  Product[] @relation("ProductFuelTypes")
+
+  @@map("fuel_types")
+}
+
+model ProductType {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  slug      String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  products  Product[] @relation("ProductProductTypes")
+
+  @@map("product_types")
+}
+
+model ProductCategory {
+  id       String  @id @default(cuid())
+  name     String
+  slug     String  @unique
+  parentId String?
+  sortOrder Int    @default(0)
+
+  parent   ProductCategory?  @relation("CategoryHierarchy", fields: [parentId], references: [id])
+  children ProductCategory[] @relation("CategoryHierarchy")
+  products Product[]         @relation("ProductCategories")
+  scraperConfigs ScraperConfig[] @relation("ScraperConfigCategories")
+
+  @@map("product_categories")
+}
+
+model ProductImage {
+  id        String  @id @default(cuid())
+  productId String
+  url       String
+  altText   String?
+  sortOrder Int     @default(0)
+  isPrimary Boolean @default(false)
+  width     Int?
+  height    Int?
+  fileHash  String? // For deduplication
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId])
+  @@map("product_images")
+}
+
+model ProductDocument {
+  id        String       @id @default(cuid())
+  productId String
+  type      DocumentType
+  name      String
+  url       String
+  fileSize  Int?
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId])
+  @@map("product_documents")
+}
+
+model ProductSpec {
+  id        String @id @default(cuid())
+  productId String
+  name      String
+  value     String
+  unit      String?
+  group     String? // e.g., "Dimensions", "Performance", "Certifications"
+  sortOrder Int    @default(0)
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([productId, name])
+  @@map("product_specs")
+}
+
+// Scraping infrastructure
+model ScraperConfig {
+  id               String            @id @default(cuid())
+  brandId          String
+  type             ScraperType       @default(PRODUCT_LIST)
+  integrationMethod IntegrationMethod @default(SCRAPE)
+  config           Json              // CSS selector config (migrated from brand JSON files)
+  baseUrl          String?
+  isActive         Boolean           @default(true)
+  syncFrequency    String            @default("weekly") // daily, weekly, monthly
+  lastSyncAt       DateTime?
+  notes            String?           @db.Text
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+
+  brand Brand         @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  jobs  ScraperJob[]
+  defaultCategories ProductCategory[] @relation("ScraperConfigCategories")
+
+  // Workflow relations
+  workflowCategoryConfigs  ScraperWorkflow[] @relation("WorkflowCategoryConfig")
+  workflowProductLists     ScraperWorkflow[] @relation("WorkflowProductListConfig")
+  workflowProductPages     ScraperWorkflow[] @relation("WorkflowProductPageConfig")
+
+  @@map("scraper_configs")
+}
+
+model ScraperWorkflow {
+  id                  String        @id @default(cuid())
+  name                String
+  brandId             String
+  isActive            Boolean       @default(true)
+  categoryConfigId    String?       // Step 1: Get Categories
+  productListConfigId String?       // Step 2: Get Products from Categories
+  productPageConfigId String?       // Step 3: Get Deep details per Product
+  createdAt           DateTime      @default(now())
+  updatedAt           DateTime      @updatedAt
+
+  brand               Brand         @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  
+  categoryConfig      ScraperConfig? @relation("WorkflowCategoryConfig", fields: [categoryConfigId], references: [id])
+  productListConfig   ScraperConfig? @relation("WorkflowProductListConfig", fields: [productListConfigId], references: [id])
+  productPageConfig   ScraperConfig? @relation("WorkflowProductPageConfig", fields: [productPageConfigId], references: [id])
+
+  @@map("scraper_workflows")
+}
+
+model ScraperJob {
+  id              String       @id @default(cuid())
+  scraperConfigId String
+  status          JobStatus    @default(PENDING)
+  targetUrl       String?      // Optional specific URL to scrape (for list or page scrapers)
+  startedAt       DateTime?
+  completedAt     DateTime?
+  productsFound   Int          @default(0)
+  productsAdded   Int          @default(0)
+  productsUpdated Int          @default(0)
+  productsRemoved Int          @default(0)
+  errors          Json?        // Array of error messages
+  logs            String?      @db.Text
+  createdAt       DateTime     @default(now())
+
+  scraperConfig ScraperConfig @relation(fields: [scraperConfigId], references: [id], onDelete: Cascade)
+
+  @@index([status])
+  @@index([scraperConfigId])
+  @@map("scraper_jobs")
+}
+
+model AuditLog {
+  id         String     @id @default(cuid())
+  productId  String?
+  action     AuditAction
+  entityType String     // "product", "brand", "manufacturer"
+  entityId   String
+  before     Json?      // Previous state
+  after      Json?      // New state
+  changedBy  String?    // User ID or "system"
+  createdAt  DateTime   @default(now())
+
+  product Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+
+  @@index([entityType, entityId])
+  @@index([createdAt])
+  @@map("audit_logs")
+}
+
+model ManufacturerIntegration {
+  id                String            @id @default(cuid())
+  manufacturerId    String
+  integrationMethod IntegrationMethod @default(MANUAL)
+  status            IntegrationStatus @default(WISHLIST)
+  dataSourceUrls    String[]
+  estimatedProducts Int?
+  availableFields   String[]
+  tosReviewed       Boolean           @default(false)
+  partnershipStatus String?           // "none", "contacted", "in-progress", "active"
+  devNotes          String?           @db.Text
+  assignedEngineer  String?
+  lastSuccessSync   DateTime?
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+
+  manufacturer Manufacturer @relation(fields: [manufacturerId], references: [id], onDelete: Cascade)
+
+  @@unique([manufacturerId])
+  @@map("manufacturer_integrations")
+}
+
+// ============================================================
+// PHASE 2: Client Operations Portal
+// ============================================================
+
+model DealerAccount {
+  id                 String           @id @default(cuid())
+  userId             String           @unique // Supabase Auth user ID
+  companyName        String
+  contactName        String
+  email              String           @unique
+  phone              String?
+  website            String?
+  address            String?
+  city               String?
+  state              String?
+  zip                String?
+  country            String           @default("US")
+  subscriptionTier   SubscriptionTier @default(STARTER)
+  subscriptionStatus String           @default("active")
+  airtableRecordId   String?          // Link to Airtable client DB
+  settings           Json?            // Notification prefs, etc.
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+
+  catalogSelections DealerCatalogSelection[]
+  activityLogs      DealerActivityLog[]
+  widgetConfig      WidgetConfig?
+  leads             Lead[]
+  estimates         Estimate[]
+  crmIntegration    CrmIntegration?
+
+  @@map("dealer_accounts")
+}
+
+model DealerCatalogSelection {
+  id        String  @id @default(cuid())
+  dealerId  String
+  productId String
+  isActive  Boolean @default(true)
+  status    String  @default("active") // active, pending_review, dismissed
+
+  dealer  DealerAccount @relation(fields: [dealerId], references: [id], onDelete: Cascade)
+  product Product       @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([dealerId, productId])
+  @@map("dealer_catalog_selections")
+}
+
+model DealerActivityLog {
+  id        String   @id @default(cuid())
+  dealerId  String
+  type      String   // "product_added", "product_discontinued", "product_updated", "sync_complete"
+  title     String
+  message   String?  @db.Text
+  metadata  Json?    // Product IDs, change details
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  dealer DealerAccount @relation(fields: [dealerId], references: [id], onDelete: Cascade)
+
+  @@index([dealerId, createdAt])
+  @@map("dealer_activity_logs")
+}
+
+// ============================================================
+// PHASE 3: Website Embed / Streaming Catalog
+// ============================================================
+
+model WidgetConfig {
+  id              String @id @default(cuid())
+  dealerId        String @unique
+  primaryColor    String @default("#1a1a2e")
+  secondaryColor  String @default("#16213e")
+  accentColor     String @default("#e94560")
+  fontFamily      String @default("Inter")
+  layoutStyle     String @default("grid") // grid, list
+  showPricing     Boolean @default(false)
+  showComparison  Boolean @default(true)
+  showFavorites   Boolean @default(true)
+  customCss       String? @db.Text
+  embedCode       String? // Generated <script> tag
+  isActive        Boolean @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  dealer DealerAccount @relation(fields: [dealerId], references: [id], onDelete: Cascade)
+
+  @@map("widget_configs")
+}
+
+model Lead {
+  id           String    @id @default(cuid())
+  dealerId     String
+  productId    String?
+  firstName    String
+  lastName     String
+  email        String
+  phone        String?
+  address      String?
+  city         String?
+  state        String?
+  zip          String?
+  projectType  String?   // new construction, retrofit, etc.
+  fuelPref     String?
+  roomSize     String?
+  message      String?   @db.Text
+  source       String    @default("widget") // widget, estimator, manual
+  status       LeadStatus @default(NEW)
+  estimateId   String?
+  crmSyncedAt  DateTime?
+  crmExternalId String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  dealer   DealerAccount @relation(fields: [dealerId], references: [id], onDelete: Cascade)
+  product  Product?      @relation(fields: [productId], references: [id], onDelete: SetNull)
+  estimate Estimate?     @relation(fields: [estimateId], references: [id], onDelete: SetNull)
+
+  @@index([dealerId, createdAt])
+  @@index([status])
+  @@map("leads")
+}
+
+// ============================================================
+// PHASE 4: Sales Tools, Estimator & Lead Generation
+// ============================================================
+
+model Estimate {
+  id           String         @id @default(cuid())
+  dealerId     String
+  customerName String?
+  customerEmail String?
+  customerPhone String?
+  projectType  String?
+  subtotal     Decimal        @db.Decimal(10, 2)
+  laborCost    Decimal?       @db.Decimal(10, 2)
+  totalEstimate Decimal       @db.Decimal(10, 2)
+  status       EstimateStatus @default(DRAFT)
+  notes        String?        @db.Text
+  pdfUrl       String?
+  createdBy    String?        // "consumer" or employee user ID
+  sentAt       DateTime?
+  viewedAt     DateTime?
+  convertedAt  DateTime?
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+
+  dealer DealerAccount  @relation(fields: [dealerId], references: [id], onDelete: Cascade)
+  items  EstimateItem[]
+  leads  Lead[]
+
+  @@index([dealerId])
+  @@map("estimates")
+}
+
+model EstimateItem {
+  id         String  @id @default(cuid())
+  estimateId String
+  productId  String?
+  itemType   String  // "fireplace", "surround", "mantel", "accessory", "labor"
+  name       String
+  quantity   Int     @default(1)
+  unitPrice  Decimal @db.Decimal(10, 2)
+  totalPrice Decimal @db.Decimal(10, 2)
+
+  estimate Estimate @relation(fields: [estimateId], references: [id], onDelete: Cascade)
+  product  Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+
+  @@map("estimate_items")
+}
+
+model CrmIntegration {
+  id           String  @id @default(cuid())
+  dealerId     String  @unique
+  provider     String  // "hubspot", "salesforce", "jobber", "servicetitan", "webhook"
+  isActive     Boolean @default(false)
+  credentials  Json?   // Encrypted credentials/tokens
+  webhookUrl   String?
+  fieldMapping Json?   // Maps lead fields to CRM fields
+  lastSyncAt   DateTime?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  dealer DealerAccount @relation(fields: [dealerId], references: [id], onDelete: Cascade)
+
+  @@map("crm_integrations")
+}
+
+// ============================================================
+// ENUMS
+// ============================================================
+
+enum ScraperType {
+  CATEGORY
+  PRODUCT_LIST
+  PRODUCT_PAGE
+}
+
+enum ProductStatus {
+  ACTIVE
+  DISCONTINUED
+  COMING_SOON
+  DRAFT
+}
+
+enum DocumentType {
+  SPEC_SHEET
+  MANUAL
+  INSTALLATION_GUIDE
+  WARRANTY
+  BROCHURE
+  OTHER
+}
+
+enum IntegrationMethod {
+  API
+  SCRAPE
+  FEED
+  MANUAL
+}
+
+enum IntegrationStatus {
+  WISHLIST
+  IN_PROGRESS
+  ACTIVE
+  PAUSED
+  FAILED
+}
+
+enum JobStatus {
+  PENDING
+  RUNNING
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+
+enum AuditAction {
+  CREATED
+  UPDATED
+  DELETED
+  DISCONTINUED
+  REACTIVATED
+}
+
+enum SubscriptionTier {
+  STARTER
+  PROFESSIONAL
+  ENTERPRISE
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  QUALIFIED
+  PROPOSAL_SENT
+  WON
+  LOST
+}
+
+enum EstimateStatus {
+  DRAFT
+  SENT
+  VIEWED
+  CONVERTED
+  EXPIRED
+}

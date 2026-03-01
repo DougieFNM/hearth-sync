@@ -1,0 +1,51 @@
+{
+  "baseUrl": "https://urbanafireplaces.com/",
+  "name": "Comfort Bilt",
+  "manufacturer": "Comfort Bilt",
+  "slug_name": "comfortbilt",
+  "brand_sku": "CFT",
+  "baseUrls": {
+    "pellet-stoves": "https://comfortbilt.net/collections/our-pellet-stoves"
+  },
+  "sku_parse": "%brand_id%-%productId%",
+  "productList": {
+    "wrapper": ".grid__item.grid-product.small--one-half",
+    "fields": {
+      "dont_gather": ["sold-out", ".grid-product__price--original"],
+      "name": ".grid-product__title",
+      "productUrl": ["href", "a.grid-product__link"],
+      "thumb": ["currentSrc",".grid__image-ratio.grid__image-ratio--square img"],
+      "productId": ["attr", "self", ["trim"], "data-product-id"],
+      "in_stock": ["sold-out",".grid-product__tag--sold-out"]
+    }
+  },
+  "productPage": {
+    "wrapper": "#PageContainer",
+    "fields": {
+      "secondary_name": ".product-single__sku",
+      "price": "span.product__price",
+      "short_description": ".product-block > .rte p:nth-child(1)",
+      "description": ".shopify-section .rte ul",
+      "images": ["src", ".js-no-transition.mz-thumb img", ["trim", "remove:_small"]],
+      "file_info": ["href", ".shopify-section .rte p:nth-child(3) a"]
+    }
+  },
+  "options": [
+    {
+      "url": "https://comfortbilt.net/collections/our-pellet-stoves/products/comfortbilt-hp50s-pellet-stove-grey",
+      "wrapper": ".mw-options-container",
+      "options": {
+        "Extended Parts Warranty": {},
+        "Piping Kit": {},
+        "Hearth Pad": {}
+      }
+    },
+    {
+      "url": "https://comfortbilt.net/collections/our-pellet-stoves/products/comfortbilt-hp22i-ss-pellet-stove-fireplace-insert",
+      "options": {
+        "Extended Parts Warranty": {},
+        "Piping Kit": {}
+      }
+    }
+  ]
+}

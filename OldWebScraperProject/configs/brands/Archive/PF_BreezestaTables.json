@@ -1,0 +1,26 @@
+{
+  "name": "Breezesta",
+  "slug_name": "breezesta",
+  "manufacturer": "Breezesta",
+  "brand_sku":"BREEZ",
+  "sku_parse": "%brand_id%-%sku%",
+  "baseUrls": {
+    "PF_Table_Dining Table_Recycled HPDE_Dining Table": "https://breezesta.com/dining/dining-height/",
+    "PF_Table_Counter Table_Recycled HPDE_Dining Table": "https://breezesta.com/dining/counter-height/"
+  },
+  "productList": {
+    "wrapper": ".product-listing-section ul.product-listing li",
+    "fields": {
+      "name": "h4 a",
+      "productUrl": ["href", "a.image-link"],
+      "thumb": ["src", "img"]
+    }
+  },
+  "productPage": {
+    "wrapper": "#content-area .product.type-product",
+    "fields": {
+      "sku": ".product-data p:nth-child(1)",
+      "short_description": ".product-data p:nth-child(2)"
+    }
+  }
+}

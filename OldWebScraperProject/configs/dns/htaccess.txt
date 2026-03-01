@@ -1,0 +1,10 @@
+<IfModule mod_rewrite.c>
+RewriteEngine on
+RewriteCond %{HTTP_HOST} ^(www.)?__URL__$
+RewriteCond %{REQUEST_URI} !^/staging/
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ /__SUB_DIR__/$1
+RewriteCond %{HTTP_HOST} ^(www.)?__URL__$
+RewriteRule ^(/)?$ __SUB_DIR__/index.php [L]
+</IfModule>

@@ -1,0 +1,26 @@
+{
+  "name": "Ambiance",
+  "slug_name": "ambiance",
+  "manufacturer": "Ambiance Fireplaces",
+  "brand_sku":"AMB",
+  "sku_parse": "%brand_id%-%name_lowercase_underscored%",
+  "baseUrls": {
+    "FP_Non-Combustible": "https://ambiancefireplaces.com/product-category/mantel/non-combustible-mantels/",
+    "FP_Natural Stones": "https://ambiancefireplaces.com/product-category/mantel/natural-stones/"
+  },
+  "productList": {
+    "wrapper": "ul.products li.product",
+    "fields": {
+      "name": "a h2",
+      "productUrl": ["href", "a"]
+    }
+  },
+  "productPage": {
+    "wrapper": ".content-area",
+    "fields": {
+      "images": ["src", ".woocommerce-product-gallery__wrapper img"],
+      "short_description": ".summary-inner .text-average p",
+      "description": "#tab-specifications div.overflow-auto"
+    }
+  }
+}

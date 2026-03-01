@@ -1,0 +1,27 @@
+{
+  "name": "Piazzetta Fireplaces & Stoves",
+  "manufacturer": "Piazzetta",
+  "slug_name": "piazzetta",
+  "brand_sku": "GMG",
+  "sku_parse": "%brand_id%-%name_lowercase_underscored",
+  "brand_url": "https://us.piazzetta.com/",
+  "baseUrls": {
+    "FP_Insert_Pellet_Freestanding, Traditional, Contemporary, Pedestal": "https://us.piazzetta.com/en/SC-pellet-stoves",
+    "FP_Insert_Pellet_Freestanding, Modern, Pedestal": "https://us.piazzetta.com/en/trend-line-pellet-stoves"
+  },
+  "productList": {
+    "wrapper": "#products-top .node-product",
+    "fields": {
+      "name": "footer h3",
+      "productUrl": ["href", "header a.image-link"],
+      "thumb": ["currentSrc","img.img-responsive"]
+    }
+  },
+  "productPage": {
+    "wrapper": "div.main-container",
+    "fields": {
+      "text_description": ".block-product-page-dati-tecnici",
+      "short_description": ".page-title-container"
+    }
+  }
+}

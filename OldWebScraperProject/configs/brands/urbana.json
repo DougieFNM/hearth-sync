@@ -1,0 +1,28 @@
+{
+  "baseUrl": "https://urbanafireplaces.com/",
+  "name": "Urbana",
+  "manufacturer": "Enviro",
+  "slug_name": "urbana",
+  "brand_sku": "URB",
+  "sku_parse": "%brand_id%-%productId%",
+  "productList": {
+    "wrapper": {
+      "gas-fireplace": "#menu-main-menu .et_pb_menu_page_id-288 ul.sub-menu li:nth-child(1) ul.sub-menu li",
+      "gas-insert": "#menu-main-menu .et_pb_menu_page_id-288 ul.sub-menu li:nth-child(2) ul.sub-menu li"
+    },
+    "fields": {
+      "name": "a",
+      "productUrl": ["href", "a"],
+      "productId": ["href", "a", ["trim", "remove::https://urbanafireplaces.com/urbana/?prod="]]
+    }
+  },
+  "productPage": {
+    "wrapper": "div#et-main-area",
+    "fields": {
+      "secondary_name": ".catHeader",
+      "short_description": ".prodInfo1:nth-child(1) ul.featureList",
+      "description": ".prodInfo1:nth-child(2) ul.featureList",
+      "images": ["src", "div.n2-thumbnail-dot img"]
+    }
+  }
+}

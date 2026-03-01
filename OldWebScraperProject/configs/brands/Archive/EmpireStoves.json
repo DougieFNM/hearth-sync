@@ -1,0 +1,29 @@
+{
+  "name": "Empire Stove",
+  "manufacturer": "Empire Comfort Systems",
+  "slug_name": "empire_stove",
+  "brand_sku": "EMPS",
+  "sku_parse": "%brand_id%-%name_lowercase_underscored",
+  "brand_url": "https://www.empirestove.com/",
+  "baseUrls": {
+    "FP_Stove_Wood_Freestanding, Legs, Traditional": "https://www.empirestove.com/stoves.html",
+    "FP_Insert_Wood_Traditional": "https://www.empirestove.com/inserts.html",
+    "FP_Fireplace_Wood_Traditional": "https://www.empirestove.com/fireplaces.html"
+  },
+  "productList": {
+    "wrapper": "main .marg-2x-bottom .callout",
+    "fields": {
+      "name": "h5.callout__title",
+      "productUrl": ["href", "a.callout__link"],
+      "thumb": ["src","img.callout__image"]
+    }
+  },
+  "productPage": {
+    "wrapper": "main .content.content--interior",
+    "fields": {
+      "description": ".columns.small-12.large-7.small-order-2.large-order-1 .faux-dropdown__content",
+      "short_description": ".columns.small-12.large-7.small-order-2.large-order-1 p",
+      "images": ["src", ".slick-dots a img"]
+    }
+  }
+}

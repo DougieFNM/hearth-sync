@@ -1,0 +1,31 @@
+{
+  "name": "Galtech",
+  "slug_name": "galtech",
+  "manufacturer": "Galtech International",
+  "brand_sku":"GALT",
+  "sku_parse": "%brand_id%-%name_lowercase_underscored%",
+  "baseUrls": {
+    "OL_Umbrella_Aluminum": "https://www.galtechcorp.com/madeintheshade-aluminum.htm",
+    "OL_Umbrella_Commercial": "https://www.galtechcorp.com/madeintheshade-commercial.htm",
+    "OL_Umbrella_Wood": "https://www.galtechcorp.com/madeintheshade-wood.htm",
+    "OL_Umbrella_Cantilever": "https://www.galtechcorp.com/cantilever.htm",
+    "OL_Umbrella_Teak": "https://www.galtechcorp.com/teak.htm"
+  },
+  "productList": {
+    "wrapper": "#wrapper section > .container .gallery-item",
+    "fields": {
+      "name": "a:first-child",
+      "productUrl": ["href", "a:first-child"],
+      "thumb": ["src", "img"]
+    }
+  },
+  "productPage": {
+    "wrapper": "#wrapper section > .container",
+    "fields": {
+      "short_description": "#tab-info",
+      "text_description": "#tab-parts",
+      "images": ["src", ".row.bottombdr .folio-img a img"]
+    }
+  }
+
+}

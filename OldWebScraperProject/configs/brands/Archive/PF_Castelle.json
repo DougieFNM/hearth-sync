@@ -1,0 +1,36 @@
+{
+  "name": "Castelle",
+  "slug_name": "castelle",
+  "manufacturer": "Castelle",
+  "brand_sku":"CASTELLE",
+  "sku_parse": "%brand_id%-%sku%",
+  "baseUrls": {
+    "PF_Seating_Berkeley_Metal,Cushion,Sling_Ottoman,Lounge Chair,Chaise Lounge,Swivel Chair,Dining Chair,Bar Stool,Sofa,Loveseat": "https://www.castellefurniture.com/collection/berkeley?q=/p/2/",
+    "PF_Seating,Table_Biltmore Antler Hill_Metal,Cushion_Rocking Chair, Swivel Lounge Chair, Lounge Chair, Ottoman,Chaise Lounge, Dining Chair, Fire Table": "https://www.castellefurniture.com/collection/biltmore-antler-hill?q=/p/3/",
+    "PF_Seating,Table_Lancaster_Metal,Cushion,Sling": "https://www.castellefurniture.com/collection/lancaster?q=/p/2/",
+    "PF_Seating_Monterey_Metal,Cushion,Sling": "https://www.castellefurniture.com/collection/monterey?q=/p/2/",
+    "PF_Seating_Park Place_Metal,Aluminum,Cushion,Sling": "https://www.castellefurniture.com/collection/park-place?q=/p/2/",
+    "PF_Seating_Prism_Metal,Aluminum_Cushion": "https://www.castellefurniture.com/collection/prism?q=/p/2/",
+    "PF_Seating,Table_Saxton_Metal,Aluminum,Cushion,Sling": "https://www.castellefurniture.com/collection/saxton?q=/p/4/",
+    "PF_Seating_Gala_Metal,Aluminum,Cushion,Sling": "https://www.castellefurniture.com/collection/gala",
+    "PF_Seating_Lodge_Metal,Aluminum,Cushion,Sling": "https://www.castellefurniture.com/collection/lodge",
+    "PF_Seating,Table,Fire Pit_Largo_Metal,Aluminum,Cushion,Sling": "https://www.castellefurniture.com/collection/largo"
+  },
+  "productList": {
+    "wrapper": "section.css-1mfpud0 .css-101h3t6 .css-12zv7n5 .css-peaxh1 .css-0",
+    "fields": {
+      "name": ".css-pyf2ad a h4",
+      "productUrl": ["href", ".css-pyf2ad a"],
+      "thumb": ["src", ".img-wrap span img"]
+    }
+  },
+  "productPage": {
+    "wrapper": ".css-bkjzct",
+    "fields": {
+      "sku": ".css-1cffbmf p:nth-child(2)",
+      "short_description": ".product-description",
+      "description": "ul.list",
+      "images": ["src", ".css-1igzxjb span img"]
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "HPC Fire Inspired",
+  "slug_name": "hpc-fire",
+  "manufacturer": "HPC Fire Inspired",
+  "brand_sku":"HPC",
+  "sku_parse": "%brand_id%-%name_lowercase_underscored%",
+  "baseUrls": {
+    "FP_Gas_Fire Pit_Copper Bowl": "https://hpcfire.com/copperbowl-collection/",
+    "diy-fire-pit": "https://hpcfire.com/ready-to-finish-diy-fire-pit/",
+    "fire-pit-insert": "https://hpcfire.com/fire-pit-inserts/",
+    "outdoor-gas-burner": "https://hpcfire.com/outdoor_fireplace_burners/",
+    "tk-torch": "https://hpcfire.com/tk_torch/",
+    "ovens": "https://hpcfire.com/forno-de-pizza/forno-ovens/",
+    "ovens-accessories": "https://hpcfire.com/forno-de-pizza/forno-accessories/"
+
+  },
+  "productList": {
+    "wrapper": ".products li.product",
+    "fields": {
+      "name": ".fusion-product-content .product-details h3.product-title",
+      "productUrl": ["href", "a.product-images"],
+      "thumb": ["src", ".featured-image img"]
+    }
+  },
+  "productPage": {
+    "wrapper": "section#content",
+    "fields": {
+      "short_description": "#tab-description",
+      "description": "#tab-additional_information"
+    }
+  },
+  "images": {
+    "wrapper": "#main",
+    "selector": ".woocommerce-product-gallery img",
+    "location": "src"
+  }
+
+}

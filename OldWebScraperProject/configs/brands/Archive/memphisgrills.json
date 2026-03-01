@@ -1,0 +1,29 @@
+{
+  "baseUrl": "https://memphisgrills.com/",
+  "name": "Memphis Wood Fire Grills",
+  "manufacturer": "Memphis",
+  "slug_name": "memphis_grills",
+  "brand_sku": "MEMPHIS",
+  "sku_parse": "%brand_id%-%productId%",
+  "baseUrls": {
+    "grill-pellets": "https://smokinbrothers.com/products/pure-wood-pellets/"
+  },
+  "productList": {
+    "wrapper": "div.no-extra-padding",
+    "fields": {
+      "name": ".vc_custom_heading",
+      "productUrl": ["href", ".vc_column-inner .nectar-3d-transparent-button a"],
+      "thumb": ["currentSrc",".img-with-aniamtion-wrap.center img"]
+    }
+  },
+  "productPage": {
+    "wrapper": "div.product.first",
+    "fields": {
+      "productId": ".sku",
+      "description": "#tab-description p",
+      "price": ".summary.entry-summary .price bdi",
+      "short_description": ".summary.entry-summary .product_title.entry-title",
+      "images": ["src", ".woocommerce-product-gallery__wrapper img"]
+    }
+  }
+}

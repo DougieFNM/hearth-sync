@@ -1,0 +1,33 @@
+{
+  "baseUrl": "https://superiorfireplaces.us.com/",
+  "name": "Superior",
+  "manufacturer": "Innovative Hearth Products",
+  "slug_name": "superior",
+  "brand_sku": "SUPER",
+  "sku_parse": "%brand_id%-%name_lowercase_underscored%",
+  "baseUrls": {
+    "gas-fireplaces": "https://superiorfireplaces.us.com/product-category/gas-fireplaces/",
+    "electric-fireplaces": "https://superiorfireplaces.us.com/product-category/electric-fireplaces/",
+    "stove-inserts": "https://superiorfireplaces.us.com/product-category/stoves-inserts/",
+    "outdoor-fireplaces": "https://superiorfireplaces.us.com/product-category/outdoor-fireplaces/",
+    "wood-fireplace": "https://superiorfireplaces.us.com/product-category/wood-burning-fireplaces/",
+    "log-sets": "https://superiorfireplaces.us.com/product-category/gas-log-sets/"
+  },
+  "productList": {
+    "wrapper": "li.product.type-product",
+    "fields": {
+      "name": "h3.product-title",
+      "productUrl": ["href", "a.product-images"],
+      "thumb": ["src", "a.product-images img"]
+    }
+  },
+  "productPage": {
+    "wrapper": "section#content",
+    "fields": {
+      "short_description": ".woocommerce-product-details__short-description > p",
+      "description": ".fusion-content-tb",
+      "images": ["src", ".zoomImg"],
+      "images_again": ["attr", ".customizable-options-item img", [], "data-origin-src"]
+    }
+  }
+}

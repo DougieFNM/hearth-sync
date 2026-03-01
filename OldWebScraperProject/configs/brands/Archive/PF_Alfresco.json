@@ -1,0 +1,19 @@
+{
+  "name": "Alfresco",
+  "slug_name": "alfresco",
+  "manufacturer": "Alfresco",
+  "brand_sku":"ALFS",
+  "sku_parse": "%brand_id%-%sku%",
+  "baseUrls": {
+    "PF_Storage_Yacht_Aluminum": "https://catalog.alfrescohome.com/ah/e/1/products?utf8=%E2%9C%93&query=Yacht"
+  },
+  "productList": {
+    "wrapper": "ul#product-list li.catalog-item",
+    "fields": {
+      "sku": ".catalog-item-line:nth-child(3) ul.catalog-item-line-price li.catalog-item-number a",
+      "name": ".catalog-item-line:nth-child(4) ul.dot-separated li",
+      "short_description": ".catalog-item-line:nth-child(5) ul.dot-separated li",
+      "thumb": ["src", "a.modal-trigger .catalog-item-thumb-wrapper img"]
+    }
+  }
+}

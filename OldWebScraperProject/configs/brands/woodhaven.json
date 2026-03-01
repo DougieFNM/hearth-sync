@@ -1,0 +1,25 @@
+{
+  "name": "Woodhaven",
+  "slug_name": "woodhaven",
+  "manufacturer": "The Woodhaven American Original",
+  "brand_sku":"WHAV",
+  "sku_parse": "%brand_id%-%name_lowercase_underscored%",
+  "baseUrl": "https://firewoodracks.com/",
+  "productList": {
+    "wrapper": {
+      "wood-racks": ".level-3 ul.u-nav li.u-nav-item"
+    },
+    "fields": {
+      "name": "a.u-nav-link",
+      "productUrl": ["href", "a.u-nav-link"]
+    }
+  },
+  "productPage": {
+    "wrapper": ".ec-store__product-page",
+    "fields": {
+      "short_description": "#productDescription",
+      "images": ["src", "img.details-gallery__picture"]
+    }
+  }
+
+}

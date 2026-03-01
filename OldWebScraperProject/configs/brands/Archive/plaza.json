@@ -1,0 +1,31 @@
+{
+  "name": "Plaza",
+  "slug_name": "plaza",
+  "manufacturer": "Plaza",
+  "brand_sku":"PLZA",
+  "sku_parse": "%brand_id%-%name_lowercase_underscored%",
+  "baseUrls": {
+    "FP_Fireplace_Gas_Linear": "https://www.plazafireplace.com/single-sided-fireplaces.html",
+    "FP_Fireplace_Gas_Multi-Sided": "https://www.plazafireplace.com/double-sided-fireplaces.html"
+  },
+  "productList": {
+    "wrapper": ".main.main-interior .columns.column-block",
+    "fields": {
+      "name": "h4.card-title",
+      "productUrl": ["href", "a"]
+    }
+  },
+  "productPage": {
+    "wrapper": ".main.main-interior",
+    "fields": {
+      "short_description": ".primary-content .row.align-center .columns.small-12.medium-11.large-10",
+      "description": ".product-card .item-content"
+    }
+  },
+  "images": {
+    "wrapper": ".content-slider.js-content-slider.slick-initialized.slick-slider",
+    "selector": ".content-slide img.media-block-img",
+    "location": "src"
+  }
+
+}

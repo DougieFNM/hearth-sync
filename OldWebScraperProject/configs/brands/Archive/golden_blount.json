@@ -1,0 +1,35 @@
+{
+  "name": "Golden Blount",
+  "slug_name": "golden_blount",
+  "manufacturer": "Golden Blount",
+  "brand_sku":"GB",
+  "sku_parse": "%brand_id%-%name_lowercase_underscored%",
+  "baseUrls": {
+    "GLOG_Vented Gas Logs": "https://goldenblountinc.com/catalog/vented-gas-logs/",
+    "GLOG_Vent-Free Gas Logs": "https://goldenblountinc.com/catalog/vent-free-gas-logs/",
+    "GLOG_Linear Burner": "https://goldenblountinc.com/catalog/linear-burners/",
+    "GRILLS_Freestanding_Gas": "https://goldenblountinc.com/catalog/infrared-elite-gas-grills/",
+    "FP_Fireplace_Gas_Traditional": "https://goldenblountinc.com/catalog/gas-fireplaces/",
+    "FP_Fireplace_Gas_Linear": "https://goldenblountinc.com/catalog/linear-gas-fireplaces/",
+    "FP_Fireplace_Gas_Outdoor": "https://goldenblountinc.com/catalog/outdoor-products/"
+  },
+  "productList": {
+    "wrapper": ".main_content .products .product",
+    "fields": {
+      "name": "a h3",
+      "productUrl": ["href", "a.woocommerce-LoopProduct-link"]
+    }
+  },
+  "productPage": {
+    "wrapper": ".main_content",
+    "fields": {
+      "short_description": ".woocommerce-product-details__short-description"
+    }
+  },
+  "images": {
+    "wrapper": ".main_content",
+    "selector": "a.woocommerce-main-image, a.yith_magnifier_thumbnail",
+    "location": "href"
+  }
+
+}

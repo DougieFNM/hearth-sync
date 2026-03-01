@@ -1,0 +1,42 @@
+{
+  "cpanel": {
+    "username": "",
+    "email": "webmaster@goodmarketinggroup.com",
+    "password": ""
+  },
+  "admin": {
+    "username": "",
+    "email": "webmaster@goodmarketinggroup.com",
+    "password": ""
+  },
+  "doug": {
+    "username": "DougRich",
+    "email": "doug@goodmarketinggroup.com",
+    "password": ""
+  },
+  "brad": {
+    "username": "BradGood",
+    "email": "brad@goodmarketinggroup.com",
+    "password": ""
+  },
+  "shannon": {
+    "username": "ShannonGood",
+    "email": "shannon@goodmarketinggroup.com",
+    "password": ""
+  },
+  "alex": {
+    "username": "AlexWhite",
+    "email": "alex@goodmarketinggroup.com",
+    "password": ""
+  },
+  "sarah": {
+    "username": "SarahLucas",
+    "email": "sarah@goodmarketinggroup.com",
+    "password": ""
+  },
+  "harrison": {
+    "username": "HarrisonTurner",
+    "email": "harrison@goodmarketinggroup.com",
+    "password": ""
+  }
+}

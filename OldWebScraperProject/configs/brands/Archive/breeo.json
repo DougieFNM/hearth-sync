@@ -1,0 +1,32 @@
+{
+  "name": "Breeo",
+  "slug_name": "breeo",
+  "manufacturer": "Breeo",
+  "brand_sku":"BREEO",
+  "sku_parse": "%brand_id%-%name_lowercase_underscored%",
+  "baseUrls": {
+    "smokeless-fire-pit": "https://breeo.co/pages/backyard",
+    "smokeless-fire-pit-bundle": "https://breeo.co/pages/backyard?bundles",
+    "outdoor-furniture": "https://breeo.co/pages/backyard?fireside-furniture",
+    "fire-pit-accessories": "https://breeo.co/pages/backyard?live-fire-cooking"
+  },
+  "productList": {
+    "wrapper": "div.grid .ProductCard_root__HqXTt",
+    "fields": {
+      "name": ".px-4.pt-6.text-center h3",
+      "productUrl": ["href", "self"]
+    }
+  },
+  "productPage": {
+    "wrapper": "main.fit",
+    "fields": {
+      "short_description": ".Text_body__ldD0k._text-body"
+    }
+  },
+  "images": {
+    "wrapper": "main.fit",
+    "selector": ".relative.overflow-y-scroll.scroll-smooth img",
+    "location": "src",
+    "max": 20
+  }
+}

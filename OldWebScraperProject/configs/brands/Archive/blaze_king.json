@@ -1,0 +1,26 @@
+{
+  "name": "Blaze King",
+  "slug_name": "blaze_king",
+  "manufacturer": "Blaze King",
+  "brand_sku":"HARG",
+  "sku_parse": "%brand_id%-%name_lowercase_underscored%",
+  "baseUrls": {
+    "FP_Wood_Stove": "https://www.blazeking.com/product-category/wood/",
+    "FP_Gas_Fireplace": "https://www.seasidecasual.com/products/cushions/index.html"
+  },
+  "productList": {
+    "wrapper": ".row .col-md-4.col-xs-12.prod-item",
+    "fields": {
+      "name": ".product_title a b",
+      "productUrl": ["href", ".product_title a"],
+      "thumb": ["src", "a img"]
+    }
+  },
+  "productPage": {
+    "wrapper": "#schedaProdotto",
+    "fields": {
+      "text_short_description": "td.blue_normal:last-child > p:nth-of-type(1)",
+      "images": ["src", "a.lightBoxPhoto img"]
+    }
+  }
+}

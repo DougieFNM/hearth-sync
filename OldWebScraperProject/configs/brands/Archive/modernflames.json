@@ -1,0 +1,30 @@
+{
+  "name": "Modern Flames",
+  "slug_name": "modern-flames",
+  "manufacturer": "Modern Flames",
+  "brand_sku":"MDFL",
+  "sku_parse": "%brand_id%-%name_lowercase_underscored%",
+  "baseUrls": {
+    "FP_Fireplace_Electric_Linear": "https://www.modernflames.com/products/modern-electric-fireplace/"
+  },
+  "productList": {
+    "wrapper": ".container-wrap .row_col_wrap_12.col.span_12.dark.left",
+    "fields": {
+      "name": ".wpb_text_column.wpb_content_element .wpb_wrapper h2",
+      "productUrl": ["href", "a.nectar-button.large.regular"]
+    }
+  },
+  "productPage": {
+    "wrapper": ".container-wrap .container",
+    "fields": {
+      "short_description": ".primary-content .row.align-center .columns.small-12.medium-11.large-10",
+      "description": ".product-card .item-content"
+    }
+  },
+  "images": {
+    "wrapper": ".content-slider.js-content-slider.slick-initialized.slick-slider",
+    "selector": ".content-slide img.media-block-img",
+    "location": "src"
+  }
+
+}

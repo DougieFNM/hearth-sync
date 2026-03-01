@@ -1,0 +1,26 @@
+{
+  "name": "MF Fire",
+  "slug_name": "mf_fire",
+  "manufacturer": "MF Fire",
+  "brand_sku":"MFF",
+  "sku_parse": "%brand_id%-%name_lowercase_underscored%",
+  "baseUrls": {
+    "FP_Stove_Wood_Freestanding": "https://mffire.com/products/"
+  },
+  "productList": {
+    "wrapper": "section.products div.product",
+    "fields": {
+      "name": "a h2.woocommerce-loop-product__title",
+      "thumb": ["src", "a img.attachment-woocommerce_thumbnail"],
+      "productUrl": ["href", "a.woocommerce-LoopProduct-link"]
+    }
+  },
+  "productPage": {
+    "wrapper": "div.product.row",
+    "fields": {
+      "short_description": ".product-info .mb-5",
+      "description": "div.product-compare",
+      "price": "span.woocommerce-Price-amount.amount bdi"
+    }
+  }
+}

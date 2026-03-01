@@ -1,0 +1,30 @@
+{
+  "name": "Ambiance",
+  "slug_name": "ambiance_fire",
+  "manufacturer": "Ambiance Fireplaces",
+  "brand_sku":"AMB",
+  "sku_parse": "%brand_id%-%name_lowercase_underscored%",
+  "baseUrls": {
+    "FP_Gas_Fireplace": "https://ambiancefireplaces.com/product-category/fireplaces/gas-fireplaces/",
+    "FP_Wood_Fireplace": "https://ambiancefireplaces.com/product-category/fireplaces/wood-fireplaces/",
+    "FP_Electric_Fireplace": "https://ambiancefireplaces.com/product-category/fireplaces/electric-fireplaces/",
+    "gas-grills": "https://ambiancefireplaces.com/product-category/grills/gas-grills/",
+    "charcoal-grills": "https://ambiancefireplaces.com/product-category/grills/charcoal-grills/",
+    "pellet-grills": "https://ambiancefireplaces.com/product-category/grills/pellet-grills/"
+  },
+  "productList": {
+    "wrapper": "ul.products li.product",
+    "fields": {
+      "name": "a h2",
+      "productUrl": ["href", "a"]
+    }
+  },
+  "productPage": {
+    "wrapper": ".content-area",
+    "fields": {
+      "images": ["src", ".woocommerce-product-gallery__wrapper img"],
+      "short_description": ".summary-inner .text-average p",
+      "description": "#tab-specifications div.overflow-auto"
+    }
+  }
+}

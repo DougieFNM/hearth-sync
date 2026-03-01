@@ -1,0 +1,31 @@
+{
+  "name": "Harmon",
+  "slug_name": "harmon",
+  "manufacturer": "Harmon",
+  "brand_sku":"HRMN",
+  "sku_parse": "%brand_id%-%name_lowercase_underscored%",
+  "baseUrls": {
+    "FP_Stove_Pellet_Freestanding": "https://www.harmanstoves.com/browse/stoves/pellet-stoves",
+    "FP_Insert_Pellet_Traditional": "https://www.harmanstoves.com/browse/inserts/pellet-inserts"
+  },
+  "productList": {
+    "wrapper": ".main.container .row.products-list li",
+    "fields": {
+      "name": "h2.product-title",
+      "productUrl": ["href", "a"]
+    }
+  },
+  "productPage": {
+    "wrapper": "#product-detail",
+    "fields": {
+      "short_description": "#Overview .row.col-md-9",
+      "description": "#Specifications .model-specifications"
+    }
+  },
+  "images": {
+    "wrapper": "#product-hero",
+    "selector": ".item a img",
+    "location": "src"
+  }
+
+}

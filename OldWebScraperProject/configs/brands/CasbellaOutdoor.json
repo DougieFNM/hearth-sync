@@ -1,0 +1,27 @@
+{
+  "name": "Casbella Outdoor",
+  "slug_name": "casbella",
+  "manufacturer": "Casbella",
+  "brand_sku":"CASBELLA",
+  "sku_parse": "%brand_id%-%name_lowercase_underscored%",
+  "baseUrls": {
+    "GRILLS_Kitchen Island_Gas": "https://www.casabellaoutdoor.com/curated-islands"
+  },
+  "productList": {
+    "wrapper": ".inb-box-content.inb-grid-col",
+    "fields": {
+      "name": "h3",
+      "productUrl": ["href", ".inb-button a"],
+      "short_description": ".inb-box_content"
+    }
+  },
+  "productPage": {
+    "wrapper": "#main-content",
+    "fields": {
+      "description": ".row-number-2 .span12.widget-span.widget-type-cell",
+      "images": ["src", ".dnd_area-row-0-force-full-width-section .inb-img img"]
+    }
+  }
+
+
+}

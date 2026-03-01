@@ -1,0 +1,29 @@
+{
+  "name": "North Cape",
+  "slug_name": "north_cape",
+  "manufacturer": "North Cape",
+  "brand_sku":"NC",
+  "sku_parse": "%brand_id%-%sku%",
+  "baseUrls": {
+    "PF_Seating,Table_Wicker_Cushion": "https://www.northcape.com/product-category/georgetown/",
+    "PF_Seating,Table_Metal,PolyTuf_Cushion": "https://www.northcape.com/product-category/hixon/",
+    "PF_Seating,Table_Wood_Cushion": "https://www.northcape.com/product-category/seaside/",
+    "PF_Seating,Table_Wood": "https://www.northcape.com/product-category/universal-teak/"
+  },
+  "productList": {
+    "wrapper": ".products div.product-small.product",
+    "fields": {
+      "name": ".box-text.box-text-products p.product-title a.woocommerce-loop-product__link",
+      "productUrl": ["href", "a.woocommerce-loop-product__link"]
+    }
+  },
+  "productPage": {
+    "wrapper": "main#main .product-container",
+    "fields": {
+      "sku": "span.sku_wrapper span.sku",
+      "short_description": ".product-short-description p",
+      "description": "#tab-description",
+      "images": ["src", ".flickity-slider .woocommerce-product-gallery__image a img"]
+    }
+  }
+}

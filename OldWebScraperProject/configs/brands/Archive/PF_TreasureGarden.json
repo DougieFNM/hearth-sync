@@ -1,0 +1,37 @@
+{
+  "name": "Treasure Garden",
+  "slug_name": "treasure_garden",
+  "manufacturer": "Treasure Garden",
+  "brand_sku":"TRGARD",
+  "sku_parse": "%brand_id%-%sku%",
+  "baseUrls": {
+    "PF_Umbrella_Cantilevers_Metal,Canvas_Cantilevers": "https://www.treasuregarden.com/category/45/Cantilevers.html",
+    "PF_Umbrella_Specialty_Metal,Canvas": "https://www.treasuregarden.com/category/46/SPECIALTY.html",
+    "PF_Umbrella_Market_Wood,Canvas": "https://www.treasuregarden.com/category/48/MARKET-WOOD.html",
+    "PF_Umbrella_Market_Aluminum,Canvas": "https://www.treasuregarden.com/category/49/MARKET-ALUMINUM.html",
+    "PF_Accessory,Furniture Cover_Furniture Covers_RhinoWeave": "https://treasuregarden.com/category/60/PROTECTIVE-FURNITURE-COVERS.html",
+    "PF_Accessory,Umbrella Cover_Furniture Covers_RhinoWeave": "https://treasuregarden.com/category/66/Umbrella-Covers.html",
+    "PF_Accessory,Outdoor Rug_Furniture Covers_Recycled Polyester": "https://treasuregarden.com/category/59/OUTDOOR-RUGS.html",
+    "PF_Accessory,Umbrella Light_Umbrella Lights": "https://treasuregarden.com/category/55/UMBRELLA-LIGHTS.html",
+    "PF_Umbrella_Umbrella Bases_Steel_Base": "https://treasuregarden.com/category/54/BASE-COLLECTION.html",
+    "PF_Accessory,Cleaning & Maintenance_Cleaning & Maintenance": "https://treasuregarden.com/category/70/CLEANING-MAINTENANCE.html"
+  },
+  "productList": {
+    "wrapper": ".product .container ul.plist li",
+    "fields": {
+      "name": "a small",
+      "productUrl": ["href", "a"],
+      "thumb": ["src", "span img"]
+    }
+  },
+  "productPage": {
+    "wrapper": ".wrapper .pro_details .specifications",
+    "fields": {
+      "sku": ".rectangle_txt1 span:nth-child(1) em",
+      "short_description": ".rectangle_txt1",
+      "description": ".rectangle_txt2",
+      "description_html": "div:nth-child(3)",
+      "images": ["src", ".rectangle_img img"]
+    }
+  }
+}

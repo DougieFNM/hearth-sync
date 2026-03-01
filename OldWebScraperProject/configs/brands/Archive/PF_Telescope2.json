@@ -1,0 +1,34 @@
+{
+  "name": "Telescope",
+  "slug_name": "telescope",
+  "manufacturer": "Telescope",
+  "brand_sku":"TELE",
+  "sku_parse": "%brand_id%-%sku%",
+  "baseUrls": {
+    "PF_Umbrella_Cantilever Umbrella_Steel": "https://www.telescopecasual.com/collection/CAU/",
+    "PF_Umbrella_Commercial Market Umbrella_Tubular Aluminum": "https://www.telescopecasual.com/collection/CM/",
+    "PF_Umbrella_Value Market Umbrella_Tubular Aluminum": "https://www.telescopecasual.com/product/280/",
+    "PF_Accessory,Umbrella_Umbrella Base & Accessories_Tubular Aluminum,Plastic_Umbrella Base,Pole Extension": "https://www.telescopecasual.com/collection/17/",
+    "PF_Accessory,Trash_Trash/Towel Receptacle_Marine Grade Polymer": "https://www.telescopecasual.com/collection/TTR/",
+    "PF_Accessory,Cushion_Furniture Accessories_Cushion": "https://www.telescopecasual.com/collection/PHT/",
+    "PF_Table_Obscure Acrylic Top Tables_Acrylic,Tubular Aluminum": "https://www.telescopecasual.com/collection/ACR/",
+    "PF_Table_Value Hammered MGP Top Tables_Tubular Aluminum,Marine Grade Polymer": "https://www.telescopecasual.com/collection/BMG/",
+    "PF_Table_MGP Top Tables - Slat_Tubular Aluminum,Marine Grade Polymer": "https://www.telescopecasual.com/collection/MGP/",
+    "PF_Table_MGP Top Tables - Dash_Tubular Aluminum,Marine Grade Polymer": "https://www.telescopecasual.com/collection/MPT/",
+    "PF_Table_Origins Table_Tubular Aluminum": "https://www.telescopecasual.com/collection/OTT/"
+  },
+  "productList": {
+    "wrapper": ".website_tiles .row .col-md-3 .card",
+    "fields": {
+      "name": "a.highlight_hover_img center span.caption",
+      "productUrl": ["href", "a.highlight_hover_img"],
+      "thumb": ["src", "a.highlight_hover_img img"]
+    }
+  },
+  "productPage": {
+    "wrapper": ".siteWrapper",
+    "fields": {
+      "short_description": "#tab_product_specifications"
+    }
+  }
+}

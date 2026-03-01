@@ -1,0 +1,18 @@
+{
+  "scrapeName": "Premier_Image_Examples",
+  "content_mapping": {
+    "container": ".avia-gallery",
+    "images": {
+      "title": "title",
+      "src_attr": "srcset",
+      "css": "a.lightbox .big-prev-fake img"
+    }
+  },
+  "urls": [
+    "https://premierspecialtyservice.com/outdoor-fireplaces/",
+    "https://premierspecialtyservice.com/outdoor-kitchens/"
+  ],
+  "test_urls": [
+    "https://premierspecialtyservice.com/outdoor-kitchens/"
+  ]
+}

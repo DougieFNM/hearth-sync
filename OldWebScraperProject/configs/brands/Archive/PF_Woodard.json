@@ -1,0 +1,58 @@
+{
+  "name": "Woodard",
+  "slug_name": "woodard",
+  "manufacturer": "Woodard",
+  "brand_sku":"WD",
+  "sku_parse": "%brand_id%-%sku%",
+  "baseUrls": {
+    "PF_Seating,Table_Metal,Aluminum_Cushion": "https://www.woodard-furniture.com/residential/products/by-collection/alberti-by-alexa-hampton-1.html",
+    "PF_Seating_Metal_Cushion": "https://www.woodard-furniture.com/residential/products/by-collection/andover-cushion.html",
+    "PF_Seating_Metal_Cushion_2": "https://www.woodard-furniture.com/residential/products/by-collection/andover-cushion.html?p=2",
+    "PF_Seating,Table_Metal,Aluminum": "https://www.woodard-furniture.com/residential/products/by-collection/tuoro-by-alexa-hampton.html",
+    "PF_Seating,Table_Metal,Aluminum_Cushion_1": "https://www.woodard-furniture.com/residential/products/by-collection/tuoro-by-alexa-hampton.html?p=2",
+    "PF_Seating_Metal,Aluminum,Woven Fabric_Sling": "https://www.woodard-furniture.com/residential/products/by-collection/andover-sling.html",
+    "PF_Seating_Metal,Aluminum_Cushion": "https://www.woodard-furniture.com/residential/products/by-collection/belden-cushion.html",
+    "PF_Seating_Metal,Aluminum_Cushion_2": "https://www.woodard-furniture.com/residential/products/by-collection/belden-cushion.html?p=2",
+    "PF_Seating_Metal,Aluminum,Woven Fabric_Sling_2": "https://www.woodard-furniture.com/residential/products/by-collection/belden-sling.html",
+    "PF_Seating_Metal,Aluminum,Woven Fabric_Sling_3": "https://www.woodard-furniture.com/residential/products/by-collection/belden-sling.html?p=2",
+    "PF_Seating_Metal,Aluminum_Cushion_3": "https://www.woodard-furniture.com/residential/products/by-collection/cortland-cushion.html",
+    "PF_Seating_Metal,Aluminum_Cushion_4": "https://www.woodard-furniture.com/residential/products/by-collection/cortland-cushion.html?p=2",
+    "PF_Seating_Metal,Aluminum,Woven Fabric_Sling_4": "https://www.woodard-furniture.com/residential/products/by-collection/cortland-sling.html",
+    "PF_Seating_Metal,Aluminum,Woven Fabric_Sling_5": "https://www.woodard-furniture.com/residential/products/by-collection/cortland-sling.html?p=2",
+    "PF_Seating,Table_Metal,Iron,Wicker": "https://www.woodard-furniture.com/residential/products/by-collection/all-weather.html",
+    "PF_Seating,Table_Metal,Iron,Wicker_2": "https://www.woodard-furniture.com/residential/products/by-collection/all-weather.html?p=2",
+    "PF_Seating,Table_Metal,Iron,Wicker_3": "https://www.woodard-furniture.com/residential/products/by-collection/all-weather.html?p=3",
+    "PF_Seating,Table_Metal,Iron,Wicker_4": "https://www.woodard-furniture.com/residential/products/by-collection/all-weather.html?p=4",
+    "PF_Seating,Table_Metal,Iron,Wicker_5": "https://www.woodard-furniture.com/residential/products/by-collection/all-weather.html?p=5",
+    "PF_Seating_Metal,Aluminum_Cushion_5": "https://www.woodard-furniture.com/residential/products/by-collection/fremont-cushion.html",
+    "PF_Seating_Metal,Aluminum,Woven Fabric_Sling_6": "https://www.woodard-furniture.com/residential/products/by-collection/fremont-sling.html",
+    "PF_Seating_Metal,Aluminum,Woven Fabric_Sling_7": "https://www.woodard-furniture.com/residential/products/by-collection/fremont-sling.html?p=2",
+    "PF_Seating,Table_Woven HPDE": "https://www.woodard-furniture.com/residential/products/by-collection/genie.html",
+    "PF_Seating_Woven HPDE": "https://www.woodard-furniture.com/residential/products/by-collection/harper.html",
+    "PF_Seating_Aluminum,Woven HPDE_Chaise Lounge,Dining Armchair": "https://www.woodard-furniture.com/residential/products/by-collection/hudson-sling.html",
+    "PF_Seating_Aluminum,Cushion_Ottoman,Sofa,Love Seat,Lounge Chair": "https://www.woodard-furniture.com/residential/products/by-collection/nico-cushion.html",
+    "PF_Seating,Table_NextTeak_Spring Chair,Sofa,End Table,Lounge Chair,Spring Chair": "https://www.woodard-furniture.com/residential/products/by-collection/sierra.html",
+    "PF_Table_Cast Aluminum_Table Top": "https://www.woodard-furniture.com/residential/products/by-type/tables.html?product_collection=559&product_type=886",
+    "PF_Table_Aluminum_Table Top": "https://www.woodard-furniture.com/residential/products/by-type/tables.html?product_collection=642&product_type=886",
+    "PF_Table_Aluminum_Table Top,Round": "https://www.woodard-furniture.com/residential/products/by-type/tables.html?p=2&product_collection=642&product_type=886",
+    "PF_Table_Aluminum_Table Base,Coffee Table,Dining Table,Round,Rectangle,Bar Table": "https://www.woodard-furniture.com/residential/products/by-type/tables.html?product_collection=582",
+    "PF_Table_Aluminum_Table Base,Coffee Table,Dining Table,Round,Rectangle,Bar Table,End Table": "https://www.woodard-furniture.com/residential/products/by-type/tables.html?product_collection=628"
+  },
+  "productList": {
+    "wrapper": "section#maincontent .grid.products-grid ol.products li.item.product",
+    "fields": {
+      "name": ".product-item-details h5.name a.product-item-link",
+      "productUrl": ["href", ".product-item-details a.product-item-link"],
+      "sku": ".product-item-details .product.sku.product-item-sku"
+    }
+  },
+  "productPage": {
+    "wrapper": "section#maincontent",
+    "fields": {
+      "sku": ".product.attribute.sku div.value",
+      "short_description": ".product.attribute.overview .value p",
+      "description": "#product-attribute-specs-table",
+      "images": ["src", ".product.media img.img-fluid"]
+    }
+  }
+}

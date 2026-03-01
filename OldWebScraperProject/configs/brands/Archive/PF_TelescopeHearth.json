@@ -1,0 +1,28 @@
+{
+  "name": "Telescope",
+  "slug_name": "telescope-hearth",
+  "manufacturer": "Telescope",
+  "brand_sku":"TELE",
+  "sku_parse": "%brand_id%-%sku%",
+  "baseUrls": {
+    "FP_Heating_Gas_Propane Heater": "https://www.telescopecasual.com/collection/PHT/",
+    "FP_Outdoor,Fire Pit_Gas_Fire Table,MGP Top Fire Tables": "https://www.telescopecasual.com/collection/MFT/",
+    "FP_Outdoor,Fire Pit_Gas_Fire Table,Origin Fire Tables": "https://www.telescopecasual.com/collection/OTF/",
+    "FP_Outdoor,Fire Pit_Gas_Fire Table,Rustic Fire Tables": "https://www.telescopecasual.com/collection/RFT/",
+    "FP_Outdoor,Fire Pit_Gas_Fire Table,Fire Table Accessory": "https://www.telescopecasual.com/collection/FTA/"
+  },
+  "productList": {
+    "wrapper": ".website_tiles .row .col-md-3 .card",
+    "fields": {
+      "name": "a.highlight_hover_img center span.caption",
+      "productUrl": ["href", "a.highlight_hover_img"],
+      "thumb": ["src", "a.highlight_hover_img img"]
+    }
+  },
+  "productPage": {
+    "wrapper": ".siteWrapper",
+    "fields": {
+      "short_description": "#tab_product_specifications"
+    }
+  }
+}

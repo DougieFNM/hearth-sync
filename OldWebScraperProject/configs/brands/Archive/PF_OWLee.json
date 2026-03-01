@@ -1,0 +1,34 @@
+{
+  "name": "OW Lee",
+  "slug_name": "ow_lee",
+  "manufacturer": "O.W. Lee",
+  "brand_sku":"OWL",
+  "sku_parse": "%brand_id%-%name%",
+  "baseUrls": {
+    "PF_Seating,Table_Classico-W_Wrought Iron,Cushion": "https://www.owlee.com/collections/classico-w/",
+    "PF_Seating_Monterra_Wrought Iron,Cushion": "https://www.owlee.com/collections/monterra/",
+    "PF_Seating_Aris_Wrought Aluminum,Cushion": "https://www.owlee.com/collections/aris/",
+    "PF_Seating_Avana_Wrought Aluminum,Cushion": "https://www.owlee.com/collections/avana/",
+    "PF_Seating,Table_Kensington_Wrought Aluminum,Cushion": "https://www.owlee.com/collections/kensington/",
+    "PF_Seating,Table_Marin_Wrought Aluminum,Cushion,Sling": "https://www.owlee.com/collections/marin/",
+    "PF_Seating,Table_Studio_Wrought Aluminum,Cushion,Sling": "https://www.owlee.com/collections/studio/",
+    "PF_Table_Porcelain Table Tops_Porcelain_Table Top": "https://www.owlee.com/collections/porcelain-table-tops/",
+    "PF_Table_Fully Welded Tables_Iron": "https://www.owlee.com/collections/porcelain-table-tops/",
+    "PF_Table_Table Bases_Iron,Aluminum_Table Base": "https://www.owlee.com/collections/fully-welded-tables/",
+    "FP_Fire Pit_Gas_Fire Table, Rectangle": "https://www.owlee.com/collections/capri/",
+    "FP_Fire Pit_Gas_Fire Table,Rectangle,Round": "https://www.owlee.com/collections/elba/",
+    "FP_Fire Pit_Gas_Fire Pit,Fire Table,Rectangle,Box": "https://www.owlee.com/collections/forma/",
+    "FP_Fire Pit_Gas_Fire Table,Rectangle,Round_1": "https://www.owlee.com/collections/santorini/"
+  },
+  "productList": {
+    "wrapper": "section.collections_product_wrap .container .product_box",
+    "fields": {
+      "name": "h3",
+      "thumb": ["attr","img", "data-lazy-src"],
+      "productDetailsSection": {
+        "wrapper": ["button.btn", "data-micromodal-trigger", "#"],
+        "detail": ".container .row .col-md-6:nth-child(2)"
+      }
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "name": "Pitboss",
+  "slug_name": "pitboss",
+  "manufacturer": "Pitboss",
+  "brand_sku":"PBOS",
+  "sku_parse": "%brand_id%-%name_lowercase_underscored%",
+  "baseUrls": {
+    "GRILLS_Freestanding_Pellet": "https://pitboss-grills.com/grills/wood-pellet",
+    "GRILLS_Smokers_Pellet": "https://pitboss-grills.com/grills/vertical-smokers",
+    "GRILLS_Portable_Charcoal": "https://pitboss-grills.com/grills/portables",
+    "GRILLS_Griddle_Gas": "https://pitboss-grills.com/grills/griddles",
+    "GRILLS_Kamado_Charcoal": "https://pitboss-grills.com/grills/charcoal"
+  },
+  "productList": {
+    "wrapper": "section.main .card.productpreview-card",
+    "fields": {
+      "name": ".card-body a h3",
+      "productUrl": ["href", ".card-body a"]
+    }
+  },
+  "productPage": {
+    "wrapper": "section.main .container .grills-show-container",
+    "fields": {
+      "short_description": ".col-md.col-lg.col-sm .justify-content-start #manual_link",
+      "sku": ".col-md.col-lg.col-sm .justify-content-start p"
+    }
+  },
+  "images": {
+    "wrapper": "section.main .container .grills-show-container",
+    "selector": ".carousel-item img",
+    "location": "src"
+  }
+
+}

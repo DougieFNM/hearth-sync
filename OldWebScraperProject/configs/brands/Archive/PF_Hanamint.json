@@ -1,0 +1,29 @@
+{
+  "name": "Hanamint",
+  "slug_name": "hanamint",
+  "manufacturer": "Hanamint",
+  "brand_sku":"HANA",
+  "sku_parse": "%brand_id%-%sku%",
+  "baseUrls": {
+    "PF_Seating_Cedar_Metal,Cushion,Sling": "https://hanamint.com/cedar/",
+    "PF_Seating_Clayton_Metal,Sling": "https://hanamint.com/clayton/",
+    "PF_Seating_Mayfair_Metal,Cushion,Sling": "https://hanamint.com/mayfair/",
+    "PF_Seating_Somerset_Metal,Cushion,Sling": "https://hanamint.com/somerset/",
+    "PF_Seating_Stratford_Metal,Cushion,Sling": "https://hanamint.com/stratford/",
+    "PF_Seating_Tuscany_Metal,Cushion,Sling": "https://hanamint.com/tuscany/",
+    "PF_Seating_Westfield_Metal,Cushion": "https://hanamint.com/westfield/",
+    "PF_Table_Sherwood_Metal,Cushion": "https://hanamint.com/sherwood-tables/",
+    "PF_Accessory > Planter_Lattice": "https://hanamint.com/lattice-planter-boxes/",
+    "PF_Accessory > Planter_Palm": "https://hanamint.com/palm-planter-boxes/",
+    "PF_Accessory > Planter_Tuscany": "https://hanamint.com/tuscany-planter-boxes/",
+    "PF_Accessory_Miscellaneous": "https://hanamint.com/trash-receptacles-umbrella-bases/",
+    "PF_Seating_Santa Barbara_Metal,Cushion,Sling": "https://hanamint.com/santa-barbara/"
+  },
+  "productList": {
+    "wrapper": ".post-content .fusion-fullwidth.fullwidth-box .fusion-layout-column",
+    "fields": {
+      "name": "h3.fusion-title-heading",
+      "thumb": ["src", "img.img-responsive"]
+    }
+  }
+}

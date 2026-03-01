@@ -1,0 +1,26 @@
+{
+  "name": "Earthcore Isokern",
+  "slug_name": "earthcore",
+  "manufacturer": "Earthcore",
+  "brand_sku":"WHAV",
+  "sku_parse": "%brand_id%-%name_lowercase_underscored%",
+  "baseUrl": "https://earthcore.com/fireplaces/",
+  "productList": {
+    "wrapper": {
+      "wood-fireplaces": ".elementor-element-14c92c9 article.elementor-portfolio-item",
+      "gas-fireplaces": ".elementor-element-f3dfe39 article.elementor-portfolio-item"
+    },
+    "fields": {
+      "name": "h2.elementor-portfolio-item__title",
+      "productUrl": ["href", "a.elementor-post__thumbnail__link"],
+      "thumb": ["src", "img.attachment-medium"]
+    }
+  },
+  "productPage": {
+    "wrapper": "#outer-wrap",
+    "fields": {
+      "images": ["src", "img.attachment-large"]
+    }
+  }
+
+}

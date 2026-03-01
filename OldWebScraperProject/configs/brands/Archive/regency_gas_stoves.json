@@ -1,0 +1,28 @@
+{
+  "name": "Regency",
+  "slug_name": "regency_gas_stove",
+  "manufacturer": "Regency Fireplaces",
+  "brand_sku":"REG",
+  "sku_parse": "%brand_id%_%name_lowercase_underscored%",
+  "baseUrls": {
+    "gas-stove": "http://www.regency-fire.com/en/Products/Gas/Gas-Stoves"
+  },
+  "productList": {
+    "wrapper": ".grid .grid-item",
+    "fields": {
+      "name": "a article div h3",
+      "productUrl": ["href", "a"]
+    }
+  },
+  "productPage": {
+    "wrapper": "div.container",
+    "fields": {
+      "short_description": ".greyBackground p",
+      "description": "div.productKeyFeatures",
+      "allImages": [
+        ["src",".banner-container img"],
+        ["src", ".gallery.imgGallery img.img-fluid"]
+      ]
+    }
+  }
+}

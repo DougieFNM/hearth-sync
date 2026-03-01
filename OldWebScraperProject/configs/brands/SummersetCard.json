@@ -1,0 +1,30 @@
+{
+  "name": "Summerset",
+  "slug_name": "Summerset-Card",
+  "brand_sku":"SUMSET",
+  "sku_parse": "%brand_id%-%name_lowercase_underscored%",
+  "baseUrls": {
+    "GRILLS_Gas_Built-In Grill": "https://summersetgrills.com/collections/grills/"
+  },
+  "productList": {
+    "wrapper": ".bg-muslin.relative.overflow-hidden ul.row li",
+    "fields": {
+      "name": "p.font-display.mt-3",
+      "productUrl": ["href", "a.block"]
+    }
+  },
+  "productPage": {
+    "wrapper": ".product-wrapper",
+    "fields": {
+      "images": ["src", ".splide__list img.w-full.object-cover.object-center"],
+      "short_description": ".summary.col-12 div.text-zin.font-body-light.leading-relaxed.tracking-wide p",
+      "sku": ".summary.col-12 p.text-xs.text-char.font-mono-light.mb-2",
+      "description": ".summary.col-12 .relative.mt-8 div.font-body-light.leading-relaxed.tracking-wide"
+    }
+  },
+  "other": {
+    "thumb": ["src", "img.attachment-post-thumbnail"]
+  }
+
+
+}

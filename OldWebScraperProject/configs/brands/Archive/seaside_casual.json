@@ -1,0 +1,34 @@
+{
+  "name": "Seaside Casual",
+  "slug_name": "seaside",
+  "manufacturer": "Seaside Casual Furniture",
+  "brand_sku":"SEAS",
+  "sku_parse": "%brand_id%-%name_lowercase_underscored%",
+  "baseUrls": {
+    "OL_Lighting": "https://www.seasidecasual.com/products/lighting/index.html",
+    "OL_Planter": "https://www.seasidecasual.com/products/accessories/index.html",
+    "OLF_Table": "https://www.seasidecasual.com/products/tables/index.html",
+    "OLF_Seating": "https://www.seasidecasual.com/products/seating/index.html",
+    "OLF_Seating_The Impression Collection_Seaside Collection": "https://www.seasidecasual.com/products/via_seaside/index.html?subcat=The%20Impression%20Collection",
+    "OLF_furniture_The Kose Collection_Seaside Collection": "https://www.seasidecasual.com/products/via_seaside/index.html?subcat=The%20Kose%20Collection",
+    "OLF_seating_The Huggy Collection_Seaside Collection": "https://www.seasidecasual.com/products/via_seaside/index.html?subcat=The%20Huggy%20Collection",
+    "OL_planter_The Greens Collection_Seaside Collection": "https://www.seasidecasual.com/products/via_seaside/index.html?subcat=The%20Greens%20Collection",
+    "OLF_furniture_The Stipa Collection_Seaside Collection": "https://www.seasidecasual.com/products/via_seaside/index.html?subcat=The%20Stipa%20Collection",
+    "OLF_furniture_The A600 Collection_Seaside Collection": "https://www.seasidecasual.com/products/via_seaside/index.html?subcat=The%20A600%20Collection"
+  },
+  "productList": {
+    "wrapper": ".row .col-md-4.col-xs-12.prod-item",
+    "fields": {
+      "name": ".product_title a b",
+      "productUrl": ["href", ".product_title a"],
+      "thumb": ["src", "a img"]
+    }
+  },
+  "productPage": {
+    "wrapper": ".col-md-10.col-xs-12[align=\"left\"] .row .col-md-9 .row",
+    "fields": {
+      "text_short_description": ".col-md-6.col-xs-12[align=\"left\"]",
+      "images": ["src", ".col-md-6.col-xs-12.det-img img"]
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "Ventis",
+  "slug_name": "ventis",
+  "manufacturer": "Ventis",
+  "brand_sku":"GCGL",
+  "sku_parse": "%brand_id%-%name_lowercase_underscored%",
+  "site_url": "https://www.copperfield.com/ventis/",
+  "baseUrls": {
+    "GLOG_Vented Log Set": "https://www.copperfield.com/ventis/?_bc_fsnf=1&Product+Type+Category=Vented+Gas+Logs",
+    "FP_Fireplace_Wood": "https://www.copperfield.com/ventis/?_bc_fsnf=1&Product+Type+Category=Wood+Burning+Fireplace",
+    "FP_Insert_Wood": "https://www.copperfield.com/ventis/?_bc_fsnf=1&Product+Type+Category=Wood+Burning+Fireplace+Insert",
+    "FP_Stove_Gas": "https://www.copperfield.com/ventis/?_bc_fsnf=1&Product+Type+Category=Wood+Burning+Stove"
+  },
+  "productList": {
+    "wrapper": "ul.productGrid li.product",
+    "fields": {
+      "name": "div.card-body .card-title",
+      "productUrl": ["href", "figure.card-figure a"]
+    }
+  },
+  "productPage": {
+    "wrapper": "main#main-content",
+    "fields": {
+      "description": "section.productView-details.product-data.container .tab-desc-block",
+      "short_description": "#tab-description .tab-desc-block",
+      "images": ["src", "li.productView-thumbnail img"]
+    }
+  }
+
+
+}

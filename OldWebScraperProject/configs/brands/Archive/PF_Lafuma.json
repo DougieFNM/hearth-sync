@@ -1,0 +1,32 @@
+{
+  "name": "Lafuma",
+  "slug_name": "lafuma",
+  "manufacturer": "Lafuma",
+  "brand_sku":"LAFUM",
+  "sku_parse": "%brand_id%-%sku%",
+  "baseUrls": {
+    "PF_Seating_Zero Gravity Chair_Be Comfort": "https://www.lafumausa.com/collections/zero-gravity-chair?sort_by=manual&filter.v.price.gte=&filter.v.price.lte=&filter.p.m.custom.material=Be+Comfort%C2%AE",
+    "PF_Seating_Zero Gravity Chair_Sunbrella": "https://www.lafumausa.com/collections/zero-gravity-chair?sort_by=manual&filter.v.price.gte=&filter.v.price.lte=&filter.p.m.custom.material=Sunbrella%C2%AE",
+    "PF_Seating_Zero Gravity Chair_Air Comfort": "https://www.lafumausa.com/collections/zero-gravity-chair?sort_by=manual&filter.v.price.gte=&filter.v.price.lte=&filter.p.m.custom.material=Air+Comfort%C2%AE",
+    "PF_Seating_Zero Gravity Chair_Batyline Iso": "https://www.lafumausa.com/collections/zero-gravity-chair?filter.p.m.custom.material=Batyline%C2%AE+Iso&page=1&sort_by=title-ascending",
+    "PF_Seating_Zero Gravity Chair_Batyline Iso_Sling": "https://www.lafumausa.com/collections/zero-gravity-chair?filter.p.m.custom.material=Batyline%C2%AE+Iso&page=2&sort_by=title-ascending"
+  },
+  "productList": {
+    "wrapper": "#product-grid li.grid__item",
+    "fields": {
+      "name": ".card__heading.h5",
+      "price": "span.price-item.price-item--regular",
+      "short_tags": ".card__product__text",
+      "productUrl": ["href", "a.product-card-wrapper"]
+    }
+  },
+  "productPage": {
+    "wrapper": "main#MainContent",
+    "fields": {
+      "sku": ".product__reference",
+      "text_short_description": ".product-informations__content.visible",
+      "description": ".product-informations__content.product_details .product-dimensions .zone-left",
+      "images": ["src", ".product__media.media img"]
+    }
+  }
+}

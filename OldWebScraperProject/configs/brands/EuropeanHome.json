@@ -1,0 +1,31 @@
+{
+  "name": "European Home",
+  "slug_name": "european_home",
+  "manufacturer": "European Home",
+  "brand_sku":"EH",
+  "sku_parse": "%brand_id%-%name_lowercase_underscored%",
+  "baseUrls": {
+    "FP_Fireplace_Wood_Suspended,Modern": "https://europeanhome.com/suspended-modern-fireplaces/",
+    "FP_Fireplace_Gas_Vent-Free": "https://europeanhome.com/vent-free-gas-fireplaces/",
+    "FP_Fireplace_Electric_Bay": "https://europeanhome.com/3-sided-fireplace-modern/",
+    "FP_Fireplace_Electric_Linear,Traditional": "https://europeanhome.com/modern-electric-fireplace/",
+    "FP_Fireplace_Gas_See-Thru": "https://europeanhome.com/see-through-modern-fireplaces/",
+    "FPOUT_Fire Pit_Wood,Coal": "https://europeanhome.com/grills-and-fire-pits/"
+  },
+  "productList": {
+    "wrapper": ".cols-a .col .col-a.notop.nobot",
+    "fields": {
+      "name": ".gridtitle",
+      "productUrl": ["href", "a"],
+      "thumb": ["src", "a img"]
+    }
+  },
+  "productPage": {
+    "wrapper": "#fullwrap",
+    "fields": {
+      "short_description": ".single-fireplace-header .description",
+      "images": ["src", ".single-fireplace-header .configuration-gallery img.fireplace-featured-image"]
+    }
+  }
+
+}

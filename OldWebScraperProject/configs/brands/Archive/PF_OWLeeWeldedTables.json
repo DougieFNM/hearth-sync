@@ -1,0 +1,22 @@
+{
+  "name": "OW Lee",
+  "slug_name": "ow_lee",
+  "manufacturer": "O.W. Lee",
+  "brand_sku":"OWL",
+  "sku_parse": "%brand_id%-%name%",
+  "baseUrls": {
+    "PF_Table_Fully Welded Tables_Iron": "https://www.owlee.com/collections/fully-welded-tables/",
+    "PF_Table_Table Bases_Iron,Aluminum_Table Base": "https://www.owlee.com/collections/table-bases/"
+  },
+  "productList": {
+    "wrapper": "section.collections_product_wrap .container .product_box",
+    "fields": {
+      "name": "h3",
+      "thumb": ["attr","img", "data-lazy-src"],
+      "productDetailsSection": {
+        "wrapper": ["button.btn", "data-micromodal-trigger", "#"],
+        "detail": ".container .row .col-md-6:nth-child(2)"
+      }
+    }
+  }
+}

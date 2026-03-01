@@ -1,0 +1,39 @@
+{
+  "name": "Regency",
+  "slug_name": "regency",
+  "manufacturer": "Regency Fireplaces",
+  "brand_sku":"REG",
+  "sku_parse": "%brand_id%_%name_lowercase_underscored%",
+  "baseUrls": {
+    "traditional-gas-fireplaces": "https://www.regency-fire.com/en/Products/Gas/Traditional-Gas-Fireplaces",
+    "designer-gas-fireplaces": "https://www.regency-fire.com/en/Products/Gas/Designer-Gas-Fireplaces",
+    "contemporary-gas-fireplaces": "https://www.regency-fire.com/en/Products/Gas/Contemporary-Gas-Fireplaces",
+    "gas-fireplace-inserts": "https://www.regency-fire.com/en/Products/Gas/Gas-Inserts",
+    "wood-fireplaces": "https://www.regency-fire.com/en/Products/Wood/Wood-Fireplaces",
+    "wood-inserts": "https://www.regency-fire.com/en/Products/Wood/Wood-Inserts",
+    "wood-stoves": "https://www.regency-fire.com/en/Products/Wood/Wood-Stoves",
+    "pellet-stoves": "https://www.regency-fire.com/en/Products/Pellet/Pellet-Stoves",
+    "pellet-inserts": "https://www.regency-fire.com/en/Products/Pellet/Pellet-Inserts",
+    "electric-fireplaces": "https://www.regency-fire.com/en/Products/Electric/Electric-Fireplaces",
+    "gas-stove": "https://www.regency-fire.com/en/Products/Gas/Gas-Stoves"
+  },
+  "productList": {
+    "wrapper": ".grid .grid-item",
+    "fields": {
+      "name": "a article div h3",
+      "productUrl": ["href", "a"]
+    }
+  },
+  "productPage": {
+    "wrapper": "div.container",
+    "fields": {
+      "short_description": ".greyBackground p",
+      "description": "div.productKeyFeatures"
+    }
+  },
+  "images": {
+    "wrapper": "div.container",
+    "selector": "img.img-fluid",
+    "location": "src"
+  }
+}

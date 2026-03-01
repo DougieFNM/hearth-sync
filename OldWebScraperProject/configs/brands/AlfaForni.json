@@ -1,0 +1,25 @@
+{
+  "name": "Alfa Forni",
+  "slug_name": "alfa_forni",
+  "manufacturer": "Alfa Forni",
+  "brand_sku":"ALFF",
+  "sku_parse": "%brand_id%-%name_lowercase_underscored%",
+  "baseUrls": {
+    "GRILLS_Pizza Oven_Wood": "https://www.alfaforni.com/en/pizza-ovens-classico-line-gas-wood/"
+  },
+  "productList": {
+    "wrapper": ".fusion-builder-column-5.fusion_builder_column_1_5.1_5.fusion-flex-column p span",
+    "fields": {
+      "name": "a",
+      "productUrl": ["href", "a"]
+    }
+  },
+  "productPage": {
+    "wrapper": ".post-content",
+    "fields": {
+      "description": ".row-number-2 .span12.widget-span.widget-type-cell",
+      "short_description": "",
+      "images": ["src", ".fusion-builder-row-3.non-hundred-percent-height-scrolling img.img-responsive"]
+    }
+  }
+}

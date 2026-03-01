@@ -1,0 +1,38 @@
+{
+  "name": "The Outdoor Greatroom Company",
+  "slug_name": "outdoor_greatroom",
+  "manufacturer": "The Outdoor Greatroom Company",
+  "brand_sku":"TOGR",
+  "sku_parse": "%brand_id%-%name_lowercase_underscored%",
+  "baseUrls": {
+    "FP_Fire Pit_Gas_Fire Table": "https://outdoorrooms.com/collections/fire-pit-tables/",
+    "FP_Fireplace_Gas_Outdoor": "https://outdoorrooms.com/collections/outdoor-fireplaces/"
+  },
+  "productList": {
+    "wrapper": ".products-listing div.wps-items",
+    "fields": {
+      "name": "h2.wps-products-title",
+      "productUrl": ["href", "a.wps-products-link"]
+    }
+  },
+  "productPage": {
+    "wrapper": "section.wps-product-wrapper",
+    "fields": {
+      "short_description": "#product_description div",
+      "description": "#features",
+      "files": {
+        "wrapper": "",
+        "fileName": "",
+        "fileNameType": "",
+        "fileUrl": "",
+        "fileUrlType": ""
+      }
+    }
+  },
+  "images": {
+    "wrapper": "#product_gallery .wps-component-products-images",
+    "selector": "img.wps-product-image",
+    "location": "src"
+  }
+
+}

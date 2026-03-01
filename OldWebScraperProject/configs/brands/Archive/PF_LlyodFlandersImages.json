@@ -1,0 +1,41 @@
+{
+  "name": "Llyod Flanders",
+  "slug_name": "llyod_flanders",
+  "manufacturer": "Llyod Flanders",
+  "brand_sku":"LLFL",
+  "sku_parse": "%brand_id%-%sku%",
+  "baseUrls": {
+    "PF_Seating,Table_All Seasons_Wicker,Glass": "https://www.lloydflanders.com/product-category/collections/lloyd-loom/all-seasons",
+    "PF_Seating_Catalina_Wicker,Cushion,Wood": "https://www.lloydflanders.com/product-category/collections/lloyd-loom/catalina",
+    "PF_Seating,Table_Contempo_Wicker,Cushion": "https://www.lloydflanders.com/product-category/collections/other-materials/contempo",
+    "PF_Seating,Table_Elements_Wicker,Cushion,Stainless Steel": "https://www.lloydflanders.com/product-category/collections/lloyd-loom/elements",
+    "PF_Seating,Table,Fire Pit_Frontier_Wicker,Cushion,Faux-Wood,Aluminum": "https://www.lloydflanders.com/product-category/collections/lloyd-loom/frontier",
+    "PF_Seating,Table_Grand Traverse_Wicker,Cushion,Faux-Wood,Aluminum": "https://www.lloydflanders.com/product-category/collections/other-materials/grand-traverse",
+    "PF_Seating,Table_Hamptons_Wicker,Cushion,Glass": "https://www.lloydflanders.com/product-category/collections/lloyd-loom/hamptons",
+    "PF_Seating,Table_Haven_Wicker,Cushion,Glass": "https://www.lloydflanders.com/product-category/collections/other-materials/haven",
+    "PF_Seating,Table_Largo_Wicker,Cushion,Glass": "https://www.lloydflanders.com/product-category/collections/other-materials/largo",
+    "PF_Seating,Table_Low Country_Wicker,Cushion,Glass,Wood": "https://www.lloydflanders.com/product-category/collections/other-materials/low-country",
+    "PF_Seating,Table_Mackinac_Wicker,Cushion,Glass": "https://www.lloydflanders.com/product-category/collections/other-materials/mackinac",
+    "PF_Seating,Table_Magnolia_Wicker,Cushion,Glass": "https://www.lloydflanders.com/product-category/collections/other-materials/magnolia",
+    "PF_Seating,Table_Mandalay_Wicker,Cushion,Glass": "https://www.lloydflanders.com/product-category/collections/lloyd-loom/mandalay",
+    "PF_Seating,Table,Fire Pit_Mesa_Wicker,Cushion,Glass": "https://www.lloydflanders.com/product-category/collections/other-materials/mesa",
+    "PF_Seating,Table_Milan_Wicker,Cushion,Glass,Stainless Steel": "https://www.lloydflanders.com/product-category/collections/other-materials/milan",
+    "PF_Seating_Nantucket_Wicker,Cushion": "https://www.lloydflanders.com/product-category/collections/lloyd-loom/nantucket",
+    "PF_Seating_Reflections_Wicker,Cushion": "https://www.lloydflanders.com/product-category/collections/lloyd-loom/reflections",
+    "PF_Seating,Table_Solstice_Wicker,Cushion,Glass,Stainless Steel": "https://www.lloydflanders.com/product-category/collections/lloyd-loom/solstice",
+    "PF_Seating,Table_Southport_Wicker,Cushion,Stainless Steel": "https://www.lloydflanders.com/product-category/collections/lloyd-loom/southport",
+    "PF_Seating,Table_Summit_Cushion,Stainless Steel": "https://www.lloydflanders.com/product-category/collections/lloyd-loom/summit",
+    "PF_Seating,Table,Fire Pit_Teak_Wood,Wicker": "https://www.lloydflanders.com/product-category/collections/other-materials/teak",
+    "PF_Seating,Table_Tobago_Wicker,Cushion,Wood": "https://www.lloydflanders.com/product-category/collections/other-materials/tobago",
+    "PF_Seating,Table_Visions_Wicker,Cushion,Glass": "https://www.lloydflanders.com/product-category/collections/lloyd-loom/visions",
+    "PF_Seating,Table_Weekend Retreat_Wicker,Cushion,Glass": "https://www.lloydflanders.com/product-category/collections/lloyd-loom/weekend-retreat",
+    "PF_Seating,Table_Universal Loom Accessories_Wicker,Cushion,Glass,Stainless Steel": "https://www.lloydflanders.com/product-category/collections/lloyd-loom/universal-loom-accessories"
+  },
+  "productList": {
+    "wrapper": ".products-list.grid .grid-item",
+    "fields": {
+      "name": "div.item-description",
+      "thumb": ["attr", "a.product-thumb", "style"]
+    }
+  }
+}

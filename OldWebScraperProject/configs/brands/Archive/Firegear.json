@@ -1,0 +1,29 @@
+{
+  "name": "Firegear",
+  "slug_name": "Firegear",
+  "brand_sku":"FIREGEAR",
+  "sku_parse": "%brand_id%-%name_lowercase_underscored%",
+  "baseUrls": {
+    "FP_Outdoor Fire_Gas": "https://www.firegearoutdoors.com/products/kalea-bay",
+    "FP_Fire Table_Gas_Sanctuary": "https://www.firegearoutdoors.com/products/sanctuary-series",
+    "FP_Heater_Electric": "https://www.firegearoutdoors.com/products/heat",
+    "FP_Fire Pit_Wood": "https://www.firegearoutdoors.com/products/the-lume"
+  },
+  "productList": {
+    "wrapper": ".card.text-center.relative",
+    "fields": {
+      "name": "a.absolute.inset-0",
+      "productUrl": ["href", "a.absolute.inset-0"],
+      "thumb": ["src", ".card__image img"]
+    }
+  },
+  "productPage": {
+    "wrapper": ".container.interior-padding",
+    "fields": {
+      "short_description": ".w-full.max-w-full.pt-6 .prose p",
+      "description": ".summary.grid.grid-cols-1.mt-12.gap-8 .prose p"
+    }
+  }
+
+
+}

@@ -1,0 +1,33 @@
+{
+  "scrapeName": "Max_The_Chimney_Pages",
+  "content_mapping": {
+    "container": "#dm_content",
+    "html": {
+      "Title": ".hasBackgroundOverlay .dmRespColsWrapper .dmRespCol h1 span",
+      "Categories": ".hasBackgroundOverlay .dmRespColsWrapper h3.hide-for-small",
+      "Content Html": ".dmAboutTopFirstSection .dmNewParagraph"
+    },
+    "text": {
+      "Content Text": ".dmAboutTopFirstSection .dmNewParagraph"
+    },
+    "images": {
+      "title_attr": "none",
+      "src_attr": "style",
+      "css": ".hasBackgroundOverlay.dmSectionNoParallax"
+    }
+  },
+  "urls": [
+    "https://www.maxthechimneysweep.com/chimney-caps",
+    "https://www.maxthechimneysweep.com/chimney-sweeping-cleaning",
+    "https://www.maxthechimneysweep.com/furnace-flue-sweeping",
+    "https://www.maxthechimneysweep.com/chimney-waterproofing",
+    "https://www.maxthechimneysweep.com/chimney-caps",
+    "https://www.maxthechimneysweep.com/chimney-masonry-repair",
+    "https://www.maxthechimneysweep.com/chimney-relining",
+    "https://www.maxthechimneysweep.com/chimney-fireplace-repairs",
+    "https://www.maxthechimneysweep.com/chimney-inspections"
+  ],
+  "test_urls": [
+    "https://www.maxthechimneysweep.com/chimney-caps"
+  ]
+}

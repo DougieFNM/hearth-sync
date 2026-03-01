@@ -1,0 +1,17 @@
+{
+  "scrapeName": "Max_The_Chimney_FAQs",
+  "content_type": "faq",
+  "content_mapping": {
+    "container": ".accordion-wrapper.plusMinus li.accordion-item",
+    "html": {
+      "Question": ".accordion-title h3",
+      "Answer": ".accordion-description .section-inner p.rteBlock"
+    }
+  },
+  "urls": [
+    "https://www.maxthechimneysweep.com/frequently-asked-questions"
+  ],
+  "test_urls": [
+    "https://www.maxthechimneysweep.com/frequently-asked-questions"
+  ]
+}

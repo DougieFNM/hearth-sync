@@ -1,0 +1,34 @@
+{
+  "name": "Woodard",
+  "slug_name": "woodard",
+  "manufacturer": "Woodard",
+  "brand_sku":"WD",
+  "sku_parse": "%brand_id%-%sku%",
+  "baseUrls": {
+    "FP_Fire Pit_Gas": "https://www.woodard-furniture.com/residential/products/by-type/fire-tables.html?product_type=838",
+    "FP_Fire Pit_Gas_Other": "https://www.woodard-furniture.com/residential/products/by-type/fire-tables.html?p=2&product_type=838",
+    "FP_Fire Pit_Gas_3": "https://www.woodard-furniture.com/residential/products/by-type/fire-tables.html?p=3&product_type=838",
+    "PF_Table_Tri-Slat Tops Elite_Aluminum": "https://www.woodard-furniture.com/residential/products/by-type/tables.html?product_collection=976",
+    "PF_Table_Tri-Slat Tops Elite_Aluminum,2": "https://www.woodard-furniture.com/residential/products/by-type/tables.html?p=2&product_collection=976",
+    "PF_Table_Tri-Slat Tops Elite_Aluminum,3": "https://www.woodard-furniture.com/residential/products/by-type/tables.html?p=3&product_collection=976",
+    "PF_Table_Thatch_Aluminum": "https://www.woodard-furniture.com/residential/products/by-type/tables.html?product_collection=974",
+    "PF_Table_Thatch_Aluminum,2": "https://www.woodard-furniture.com/residential/products/by-type/tables.html?p=2&product_collection=974"
+  },
+  "productList": {
+    "wrapper": "section#maincontent .grid.products-grid ol.products li.item.product",
+    "fields": {
+      "name": ".product-item-details h5.name a.product-item-link",
+      "productUrl": ["href", ".product-item-details a.product-item-link"],
+      "sku": ".product-item-details .product.sku.product-item-sku"
+    }
+  },
+  "productPage": {
+    "wrapper": "section#maincontent",
+    "fields": {
+      "sku": ".product.attribute.sku div.value",
+      "short_description": ".product.attribute.overview .value p",
+      "description": "#product-attribute-specs-table",
+      "images": ["src", ".product.media img.img-fluid"]
+    }
+  }
+}

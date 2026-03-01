@@ -1,0 +1,26 @@
+{
+  "name": "Telescope",
+  "slug_name": "telescope",
+  "manufacturer": "Telescope",
+  "brand_sku":"TELE",
+  "sku_parse": "%brand_id%-%sku%",
+  "baseUrls": {
+    "PF_Seating_Bazza Bench_Tubular Aluminum,Cast Aluminum,Marine Grade Polymer": "https://www.telescopecasual.com/collection/9ZB/"
+
+
+  },
+  "productList": {
+    "wrapper": ".website_tiles .row .col-md-3 .card",
+    "fields": {
+      "name": "a.highlight_hover_img center span.caption",
+      "productUrl": ["href", "a.highlight_hover_img"],
+      "thumb": ["src", "a.highlight_hover_img img"]
+    }
+  },
+  "productPage": {
+    "wrapper": ".siteWrapper",
+    "fields": {
+      "short_description": "#tab_product_specifications"
+    }
+  }
+}
